@@ -2263,6 +2263,86 @@ const BLOG_CATEGORIES = [
 ];
 
 const BLOG_POSTS = [
+  {
+    "id": "sinterklaas-het-ideale-cadeau",
+    "type": "nieuws",
+    "title": "Sinterklaas: het ideale cadeau",
+    "date": "2026-11-28",
+    "image": "/images/vivace-cadeau.jpg",
+    "cardImage": "/images/vivace-cadeau-card.jpg",
+    "excerpt": "Zoek je een cadeau dat net even anders is? Geef een ingepakte fles Vivace Limoncello en maak het af met onze limoncello kruidnoten.",
+    "body": [
+      "Zoek je een cadeau dat net even anders is? Geef een ingepakte fles Vivace Limoncello en maak het af met onze limoncello kruidnoten.",
+      "Ook na pakjesavond een mooi cadeau voor de feestdagen.",
+      "Je vindt Vivace bij PLUS Rick Hoogendoorn (Poortugaal), Wijnhandel van Dijk (Schiedam) en Colins Slijterij & Wijnwinkel (Vlaardingen)."
+    ],
+    "links": [
+      {
+        "label": "Recept: limoncello kruidnoten",
+        "href": "https://www.drinkvivace.nl/blog/vivace-limoncello-kruidnoten"
+      }
+    ],
+    "gallery": [
+      "/images/vivace-cadeau-schoen.jpg"
+    ]
+  },
+  {
+    "id": "merch-hoodie-sportshirt-beanie",
+    "type": "nieuws",
+    "title": "Nieuw in de merchshop: hoodie, sportshirt en beanie",
+    "date": "2026-11-25",
+    "image": "/images/vivace-merch-nieuw.jpg",
+    "cardImage": "/images/vivace-merch-nieuw-card.jpg",
+    "excerpt": "De merchshop is uitgebreid met een hoodie, een sportshirt en een beanie.",
+    "body": [
+      "De merchshop is uitgebreid met een hoodie, een sportshirt en een beanie.",
+      "In navy en goud, en elk item wordt op bestelling gemaakt."
+    ],
+    "links": [
+      {
+        "label": "Naar de merchshop",
+        "href": "https://www.drinkvivace.nl/merch"
+      }
+    ]
+  },
+  {
+    "id": "vivace-op-facebook",
+    "type": "nieuws",
+    "title": "Vivace nu ook op Facebook",
+    "date": "2026-11-21",
+    "image": "/images/vivace-facebook.jpg",
+    "cardImage": "/images/vivace-facebook-card.jpg",
+    "excerpt": "Dezelfde Vivace, nieuwe plek.",
+    "body": [
+      "Dezelfde Vivace, nieuwe plek.",
+      "Wat je op Instagram ziet, vind je nu ook op Facebook: nieuwe smaken, momenten achter de schermen en serveersuggesties."
+    ],
+    "links": [
+      {
+        "label": "Volg ons op Facebook",
+        "href": "https://www.facebook.com/drinkvivace"
+      }
+    ]
+  },
+  {
+    "id": "vivace-merch",
+    "type": "nieuws",
+    "title": "Drink anders. Draag het anders.",
+    "date": "2026-11-04",
+    "image": "/images/vivace-merch.jpg",
+    "cardImage": "/images/vivace-merch-card.jpg",
+    "excerpt": "De Vivace merch is er. Voor de echte liefhebbers: een T-shirt, een longsleeve en een geborduurde pet in navy en goud, met het Colosseum op de rug.",
+    "body": [
+      "De Vivace merch is er. Voor de echte liefhebbers: een T-shirt, een longsleeve en een geborduurde pet in navy en goud, met het Colosseum op de rug.",
+      "Alles wordt op bestelling gemaakt."
+    ],
+    "links": [
+      {
+        "label": "Naar de merchshop",
+        "href": "https://www.drinkvivace.nl/merch"
+      }
+    ]
+  },
     {
     id: "vivace-limoncello-cava-sangria",
     type: "recept",
@@ -2420,6 +2500,21 @@ const BLOG_POSTS = [
       "Schenk direct in het gekoelde coupeglas.",
       "Bestrooi met wat fijngeraspte citroenzeste en garneer met een citroenkrul. Meteen serveren, eventueel met een lepeltje.",
     ],
+  },
+  {
+    "id": "vivace-uitspraak",
+    "type": "nieuws",
+    "title": "Vie-Vah-Che, zo spreek je Vivace uit",
+    "date": "2026-10-28",
+    "image": "/images/vivace-uitspraak.jpg",
+    "cardImage": "/images/vivace-uitspraak-card.jpg",
+    "excerpt": "Vivace spreek je uit als Vie-Vah-Che.",
+    "body": [
+      "Vivace spreek je uit als Vie-Vah-Che.",
+      "In het Italiaans betekent het levendig en vol leven, en in de muziek staat het voor een snel, vrolijk tempo.",
+      "Zo willen we dat je geniet van onze limoncello: ambachtelijk gemaakt in Rotterdam, met een Italiaans recept en een Nederlands hart. Bij elke fles gaat €1 naar Stichting Ambulance Wens."
+    ],
+    "links": []
   },
   {
     id: "vivace-limoncello-bars",
@@ -2832,7 +2927,7 @@ function BlogCard({ post, featured = false }) {
     >
       {post.image && (
         <div className={`overflow-hidden ${featured ? "aspect-[4/3] md:aspect-auto md:min-h-[420px]" : "aspect-[4/3]"}`}>
-          <img decoding="async" src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img decoding="async" src={post.cardImage || post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         </div>
       )}
       <div className={`flex flex-col gap-3 flex-1 ${featured ? "p-8 md:p-12 justify-center" : "p-6"}`}>
@@ -2971,6 +3066,11 @@ function ArticleBody({ post }) {
           <p key={i} className="text-white/55 text-[15px] leading-relaxed">
             {para}
           </p>
+        ))}
+        {post.links?.map((l) => (
+          <a key={l.href} href={l.href} className="block w-fit text-[15px] text-[#D4AF37] border-b border-[#D4AF37]/40 hover:border-[#D4AF37] transition-colors">
+            {l.label}
+          </a>
         ))}
       </div>
       {post.gallery && post.gallery.length > 0 && (
