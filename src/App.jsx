@@ -2922,6 +2922,9 @@ function formatBlogDate(dateStr) {
   return d.toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
 }
 
+// Kleine versie voor het overzicht; ontbreekt die, dan laadt het origineel.
+const thumb = (src) => src.replace("/images/", "/images/thumbs/").replace(/\.(png|jpe?g|webp)$/i, ".jpg");
+
 function BlogCard({ post, featured = false }) {
   const label = BLOG_CATEGORIES.find((c) => c.id === post.type)?.label || post.type;
   return (
@@ -2931,7 +2934,8 @@ function BlogCard({ post, featured = false }) {
     >
       {post.image && (
         <div className={`overflow-hidden ${featured ? "aspect-[4/3] md:aspect-auto md:min-h-[420px]" : "aspect-[4/3]"}`}>
-          <img decoding="async" src={post.cardImage || post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <img decoding="async" loading={featured ? "eager" : "lazy"} src={thumb(post.cardImage || post.image)}
+            onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = post.cardImage || post.image; }} alt={post.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
         </div>
       )}
       <div className={`flex flex-col gap-3 flex-1 ${featured ? "p-8 md:p-12 justify-center" : "p-6"}`}>
@@ -3462,7 +3466,13 @@ function BlogPage() {
       "Recepten voor Vivace Spritz, nieuws over ons impactmodel, en updates over nieuwe verkooppunten. Alles op één plek.",
   });
 
-  const [filter, setFilter] = useState("alle");
+  const [filter, setFilterState] = useState(() => {
+    try { return sessionStorage.getItem("blogFilter") || "alle"; } catch { return "alle"; }
+  });
+  const setFilter = (id) => {
+    setFilterState(id);
+    try { sessionStorage.setItem("blogFilter", id); } catch { /* opslag niet beschikbaar */ }
+  };
 
   const filtered = filter === "alle" ? BLOG_POSTS : BLOG_POSTS.filter((p) => p.type === filter);
 
