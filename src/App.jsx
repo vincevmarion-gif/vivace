@@ -2292,7 +2292,7 @@ const BLOG_POSTS = [
     "title": "Nieuw in de merchshop: hoodie, sportshirt en beanie",
     "date": "2026-11-25",
     "image": "/images/vivace-merch-nieuw.jpg",
-    "cardImage": "/images/vivace-merch-nieuw-card.jpg",
+    "cardImage": "/images/vivace-merch-nieuw.jpg",
     "excerpt": "De merchshop is uitgebreid met een hoodie, een sportshirt en een beanie.",
     "body": [
       "De merchshop is uitgebreid met een hoodie, een sportshirt en een beanie.",
@@ -2312,6 +2312,8 @@ const BLOG_POSTS = [
     "date": "2026-11-21",
     "image": "/images/vivace-facebook.jpg",
     "cardImage": "/images/vivace-facebook-card.jpg",
+    "fullGallery": true,
+    "gallery": ["/images/vivace-facebook-2.jpg"],
     "excerpt": "Dezelfde Vivace, nieuwe plek.",
     "body": [
       "Dezelfde Vivace, nieuwe plek.",
@@ -2330,7 +2332,7 @@ const BLOG_POSTS = [
     "title": "Drink anders. Draag het anders.",
     "date": "2026-11-04",
     "image": "/images/vivace-merch.jpg",
-    "cardImage": "/images/vivace-merch-card.jpg",
+    "cardImage": "/images/vivace-merch.jpg",
     "excerpt": "De Vivace merch is er. Voor de echte liefhebbers: een T-shirt, een longsleeve en een geborduurde pet in navy en goud, met het Colosseum op de rug.",
     "body": [
       "De Vivace merch is er. Voor de echte liefhebbers: een T-shirt, een longsleeve en een geborduurde pet in navy en goud, met het Colosseum op de rug.",
@@ -2508,6 +2510,8 @@ const BLOG_POSTS = [
     "date": "2026-10-28",
     "image": "/images/vivace-uitspraak.jpg",
     "cardImage": "/images/vivace-uitspraak-card.jpg",
+    "fullGallery": true,
+    "gallery": ["/images/vivace-uitspraak-2.jpg", "/images/vivace-uitspraak-3.jpg"],
     "excerpt": "Vivace spreek je uit als Vie-Vah-Che.",
     "body": [
       "Vivace spreek je uit als Vie-Vah-Che.",
@@ -3073,7 +3077,10 @@ function ArticleBody({ post }) {
           </a>
         ))}
       </div>
-      {post.gallery && post.gallery.length > 0 && (
+      {post.fullGallery && post.gallery.map((src, i) => (
+        <img decoding="async" key={src} src={src} alt={`${post.title}, foto ${i + 2}`} className="w-full h-auto mt-1.5" />
+      ))}
+      {!post.fullGallery && post.gallery && post.gallery.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 sm:gap-1.5 px-1 sm:px-1.5 pb-1 sm:pb-1.5">
           {post.gallery.map((src, i) => (
             <img decoding="async"
