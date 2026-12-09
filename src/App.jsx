@@ -2269,7 +2269,7 @@ const BLOG_POSTS = [
     "title": "Batch 2 met een nieuw etiket",
     "date": "2026-12-09",
     "image": "/images/vivace-etiket-batch-2.jpg",
-    "cardImage": "/images/vivace-etiket-batch-2-card.jpg",
+    "cardImage": "/images/vivace-etiket-batch-2.jpg",
     "excerpt": "Batch 2 van Vivace heeft een gloednieuw etiket, ontworpen door Rosalie Hollestein.",
     "body": [
       "Batch 2 van Vivace heeft een gloednieuw etiket, ontworpen door Rosalie Hollestein.",
@@ -2283,6 +2283,7 @@ const BLOG_POSTS = [
       }
     ],
     "gallery": [
+      "/images/vivace-etiket-voorkant.jpg",
       "/images/vivace-etiket-achterkant.jpg"
     ]
   },
@@ -2976,15 +2977,67 @@ function BlogCard({ post, featured = false }) {
   );
 }
 
+// Zoombare foto's: één lightbox voor hoofdafbeelding en galerij, op alle blogposts.
+function PhotoLightbox({ images, index, onClose, onChange, alt }) {
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight") onChange((index + 1) % images.length);
+      if (e.key === "ArrowLeft") onChange((index - 1 + images.length) % images.length);
+    };
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { window.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [index, images.length, onClose, onChange]);
+  const many = images.length > 1;
+  return (
+    <div className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4" onClick={onClose} role="dialog" aria-modal="true">
+      <button type="button" aria-label="Sluiten" onClick={onClose} className="absolute top-4 right-4 text-white/80 hover:text-white p-2"><X size={28} /></button>
+      {many && (
+        <button type="button" aria-label="Vorige foto" onClick={(e) => { e.stopPropagation(); onChange((index - 1 + images.length) % images.length); }} className="absolute left-2 md:left-6 text-white/80 hover:text-white p-3 text-4xl leading-none">‹</button>
+      )}
+      <img src={images[index]} alt={alt} onClick={(e) => e.stopPropagation()} className="max-w-full max-h-full object-contain" />
+      {many && (
+        <button type="button" aria-label="Volgende foto" onClick={(e) => { e.stopPropagation(); onChange((index + 1) % images.length); }} className="absolute right-2 md:right-6 text-white/80 hover:text-white p-3 text-4xl leading-none">›</button>
+      )}
+    </div>
+  );
+}
+
+function PostPhotos({ post, children }) {
+  const images = [post.image, ...(post.gallery || [])].filter(Boolean);
+  const [open, setOpen] = useState(null);
+  const btn = "block w-full cursor-zoom-in";
+  return (
+    <>
+      {post.image && (
+        <button type="button" className={btn} onClick={() => setOpen(0)} aria-label="Foto vergroten">
+          <img decoding="async" src={post.image} alt={post.title} className="w-full h-auto" />
+        </button>
+      )}
+      {children}
+      {post.gallery && post.gallery.length > 0 && (
+        <div className={`grid gap-1 sm:gap-1.5 p-1 sm:p-1.5 ${post.gallery.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
+          {post.gallery.map((src, i) => (
+            <button type="button" key={src} className={btn} onClick={() => setOpen(i + 1)} aria-label="Foto vergroten">
+              <img decoding="async" src={src} alt={`${post.title}, foto ${i + 2}`} className="w-full aspect-[4/3] object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+      {open !== null && <PhotoLightbox images={images} index={open} onClose={() => setOpen(null)} onChange={setOpen} alt={post.title} />}
+    </>
+  );
+}
+
 function RecipeBody({ post }) {
   const baseServings = post.baseServings || 1; // e.g. 6 for a recipe whose listed amounts already serve 6
   const [servings, setServings] = useState(baseServings);
   const unit = post.servingUnit || "Glazen"; // e.g. "Personen" for food recipes like desserts
   return (
     <div className="bg-[#102338] border border-[#D4AF37]/25 overflow-hidden">
-      {post.image && (
-        <img decoding="async" src={post.image} alt={post.title} className="w-full h-auto" />
-      )}
+      <PostPhotos post={{ ...post, gallery: [] }} />
       {post.photoCredit && (
         <p className="px-8 md:px-12 pt-3 text-xs text-white/50">
           Foto:{" "}
@@ -3076,9 +3129,7 @@ function RecipeBody({ post }) {
 function ArticleBody({ post }) {
   return (
     <div className="bg-[#102338] border border-[#D4AF37]/25 overflow-hidden">
-      {post.image && (
-        <img decoding="async" src={post.image} alt={post.title} className="w-full h-auto" />
-      )}
+      <PostPhotos post={post}>
       {post.photoCredit && (
         <p className="px-8 md:px-12 pt-3 text-xs text-white/50">
           Foto:{" "}
@@ -3104,21 +3155,7 @@ function ArticleBody({ post }) {
           </a>
         ))}
       </div>
-      {post.fullGallery && post.gallery.map((src, i) => (
-        <img decoding="async" key={src} src={src} alt={`${post.title}, foto ${i + 2}`} className="w-full h-auto mt-1.5" />
-      ))}
-      {!post.fullGallery && post.gallery && post.gallery.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-1 sm:gap-1.5 px-1 sm:px-1.5 pb-1 sm:pb-1.5">
-          {post.gallery.map((src, i) => (
-            <img decoding="async"
-              key={i}
-              src={src}
-              alt={`${post.title}, foto ${i + 2}`}
-              className="w-full h-40 sm:h-52 object-cover"
-            />
-          ))}
-        </div>
-      )}
+      </PostPhotos>
     </div>
   );
 }
