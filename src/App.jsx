@@ -2264,6 +2264,29 @@ const BLOG_CATEGORIES = [
 
 const BLOG_POSTS = [
   {
+    "id": "batch-2-nieuw-etiket",
+    "type": "nieuws",
+    "title": "Batch 2 met een nieuw etiket",
+    "date": "2026-12-09",
+    "image": "/images/vivace-etiket-batch-2.jpg",
+    "cardImage": "/images/vivace-etiket-batch-2-card.jpg",
+    "excerpt": "Batch 2 van Vivace heeft een gloednieuw etiket, ontworpen door Rosalie Hollestein.",
+    "body": [
+      "Batch 2 van Vivace heeft een gloednieuw etiket, ontworpen door Rosalie Hollestein.",
+      "Dezelfde ambachtelijke limoncello met (biologische) Sorrento-citroenen van de Amalfikust, nu met een nóg verfijndere uitstraling. Van het Colosseum op de voorkant tot de laatste letter op de achterkant: alles even verzorgd.",
+      "Met elke fles doneer je €1 aan Stichting Ambulance Wens."
+    ],
+    "links": [
+      {
+        "label": "Het werk van Rosalie Hollestein",
+        "href": "https://www.instagram.com/rosaliehollestein.design"
+      }
+    ],
+    "gallery": [
+      "/images/vivace-etiket-achterkant.jpg"
+    ]
+  },
+  {
     "id": "sinterklaas-het-ideale-cadeau",
     "type": "nieuws",
     "title": "Sinterklaas: het ideale cadeau",
