@@ -209,8 +209,8 @@ function CanSVG({ size = 90 }) {
 
       <line x1="22" y1="127" x2="68" y2="127" stroke="#2c5f8a" strokeWidth="0.5" opacity="0.4" clipPath="url(#cClip)" />
 
-      <text x="45" y="138" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="4.5" fill="#5a5240" letterSpacing="0.8" clipPath="url(#cClip)">7% VOL · 250ml</text>
-      <text x="45" y="147" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="4" fill="#7a7260" letterSpacing="0.3" clipPath="url(#cClip)">95 kcal per blikje</text>
+      <text x="45" y="138" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="4.5" fill="#5a5240" letterSpacing="0.8" clipPath="url(#cClip)">5% VOL · 250ml</text>
+      <text x="45" y="147" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="4" fill="#7a7260" letterSpacing="0.3" clipPath="url(#cClip)">91 kcal per blikje</text>
 
       {/* Lower blue band */}
       <rect x="10" y="160" width="70" height="14" fill="#2c5f8a" clipPath="url(#cClip)" />
@@ -245,9 +245,9 @@ const PRODUCTS = {
     name: "Vivace Spritz",
     type: "In ontwikkeling",
     price: 3.25,
-    abv: "7% VOL",
+    abv: "5% VOL",
     size: "250ml",
-    kcal: "95 kcal per blikje (250ml)",
+    kcal: "91 kcal per blikje (250ml)",
     onlineSellable: false,
     comingSoon: true,
     description:
@@ -267,7 +267,7 @@ const PRODUCT_EN = {
     type: "In development",
     description: "Limoncello meets sparkling water. Ready to drink, straight from the can. Fresh, clear and unmistakably Italian.",
     backLabel: '"Open now."',
-    kcal: "95 kcal per can (250ml)",
+    kcal: "91 kcal per can (250ml)",
   },
 };
 
