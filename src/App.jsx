@@ -1380,7 +1380,7 @@ function ImpactPage() {
   return (
     <div>
       <PageBanner imgs={["/images/vivace-impact-strand.jpg", "/images/vivace-impact-ambulance.jpg"]} />
-      <div className="-mt-20 relative pb-24 px-6 md:px-14 max-w-5xl mx-auto">
+      <div className="-mt-20 relative pb-20 px-6 md:px-14 max-w-5xl mx-auto">
       <Reveal>
         <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Onze Impact", "Our Impact")}</p>
         <h1 className="font-serif text-4xl md:text-5xl leading-tight mb-10" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
@@ -1400,13 +1400,13 @@ function ImpactPage() {
       </Reveal>
 
       <Reveal delay={125}>
-        <div className="grid md:grid-cols-3 gap-px bg-[#D4AF37]/25 border border-[#D4AF37]/25 mb-16">
+        <div className="grid md:grid-cols-3 gap-px bg-[#D4AF37]/25 border border-[#D4AF37]/25 mb-0">
           {[
             ["€1", L("per fles", "per bottle"), L("Een vast bedrag, ongeacht de verkoopprijs.", "A fixed amount, regardless of the retail price.")],
             [L("Per batch", "Per batch"), L("opzij gezet", "set aside"), L("In een pot die met elke batch groeit.", "In a pot that grows with every batch.")],
             [L("Jaarlijks", "Yearly"), L("overgemaakt", "transferred"), L("In één keer, en we delen hier het bedrag.", "In one go, and we share the amount here.")],
           ].map(([big, label, text]) => (
-            <div key={text} className="bg-[#0a1628] p-8 text-center">
+            <div key={text} className="bg-[#102338] p-8 text-center">
               <p className="font-serif text-5xl text-[#D4AF37]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{big}</p>
               <p className="text-xs tracking-[0.3em] uppercase text-white/70 mt-2 mb-4">{label}</p>
               <p className="text-white/55 text-[15px]">{text}</p>
@@ -1414,15 +1414,20 @@ function ImpactPage() {
           ))}
         </div>
       </Reveal>
+      </div>
 
+      <section className="bg-[#102338] border-y border-[#D4AF37]/15 px-6 md:px-14 py-16">
+        <div className="max-w-5xl mx-auto">
       <Reveal delay={150}>
-        <div className="bg-[#0a1628] border border-[#D4AF37]/25 py-16 px-6 mb-16 -mx-6 md:-mx-14">
-          <ImpactCounter />
-        </div>
+        <ImpactCounter />
       </Reveal>
+        </div>
+      </section>
 
+      <section className="px-6 md:px-14 py-20">
+        <div className="max-w-5xl mx-auto">
       <Reveal delay={200}>
-        <div className="border-t border-[#D4AF37]/25 pt-16 mb-16 grid md:grid-cols-[1fr_1.7fr] gap-x-16">
+        <div className="grid md:grid-cols-[1fr_1.7fr] gap-x-16">
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4 md:col-start-1 md:row-start-1">{L("Waarom we jaarlijks doneren", "Why we donate yearly")}</p>
           <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6 md:col-start-1 md:row-start-2 self-start" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {L("Eén keer per jaar, in plaats van per verkoop", "Once a year, instead of per sale")}
@@ -1437,9 +1442,13 @@ function ImpactPage() {
           </div>
         </div>
       </Reveal>
+        </div>
+      </section>
 
+      <section className="bg-[#102338] border-y border-[#D4AF37]/15 px-6 md:px-14 py-20">
+        <div className="max-w-5xl mx-auto">
       <Reveal delay={225}>
-        <div className="border-t border-[#D4AF37]/25 pt-16 mb-16">
+        <div>
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Ons impactproject", "Our impact project")}</p>
           <h2 className="font-serif text-2xl md:text-3xl mb-8" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {L("Vivace steunt Stichting Ambulance Wens", "Vivace supports Stichting Ambulance Wens")}
@@ -1476,9 +1485,13 @@ function ImpactPage() {
           </a>
         </div>
       </Reveal>
+        </div>
+      </section>
 
+      <section className="px-6 md:px-14 py-20">
+        <div className="max-w-5xl mx-auto">
       <Reveal delay={250}>
-        <div className="border-t border-[#D4AF37]/25 pt-16 mb-16 grid md:grid-cols-[1fr_1.7fr] gap-x-16">
+        <div className="grid md:grid-cols-[1fr_1.7fr] gap-x-16">
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4 md:col-start-1 md:row-start-1">{L("Waar we nu staan", "Where we stand now")}</p>
           <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6 md:col-start-1 md:row-start-2 self-start" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {L("Eerlijk over waar we in het proces zitten", "Honest about where we are in the process")}
@@ -1496,9 +1509,13 @@ function ImpactPage() {
           </div>
         </div>
       </Reveal>
+        </div>
+      </section>
 
+      <section className="bg-[#102338] border-y border-[#D4AF37]/15 px-6 md:px-14 py-20">
+        <div className="max-w-5xl mx-auto">
       <Reveal delay={275}>
-        <div className="border-t border-[#D4AF37]/25 pt-16 mb-16 grid md:grid-cols-[1fr_1.7fr] gap-x-16">
+        <div className="grid md:grid-cols-[1fr_1.7fr] gap-x-16">
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4 md:col-start-1 md:row-start-1">{L("Waarom premium en impact samengaan", "Why premium and impact go together")}</p>
           <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6 md:col-start-1 md:row-start-2 self-start" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {L("Kwaliteit en betekenis hoeven geen tegenpolen te zijn", "Quality and meaning do not have to be opposites")}
@@ -1513,9 +1530,13 @@ function ImpactPage() {
           </div>
         </div>
       </Reveal>
+        </div>
+      </section>
 
+      <section className="px-6 md:px-14 py-20">
+        <div className="max-w-5xl mx-auto">
       <Reveal delay={300}>
-        <div className="border-t border-[#D4AF37]/25 pt-16 mb-16 grid md:grid-cols-[1fr_1.7fr] gap-x-16">
+        <div className="grid md:grid-cols-[1fr_1.7fr] gap-x-16">
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4 md:col-start-1 md:row-start-1">{L("Voor retailers en partners", "For retailers and partners")}</p>
           <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6 md:col-start-1 md:row-start-2 self-start" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {L("Een model waar je op kunt bouwen", "A model you can build on")}
@@ -1530,9 +1551,13 @@ function ImpactPage() {
           </div>
         </div>
       </Reveal>
+        </div>
+      </section>
 
+      <section className="bg-[#102338] border-y border-[#D4AF37]/15 px-6 md:px-14 py-20">
+        <div className="max-w-5xl mx-auto">
       <Reveal delay={325}>
-        <div className="bg-[#102338] border border-[#D4AF37]/10 p-10 text-center">
+        <div className="text-center">
           <p className="font-serif italic text-2xl md:text-3xl text-[#D4AF37] leading-snug mb-6" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             {L("Drink anders. Geniet anders.", "Drink different. Enjoy different.")}
           </p>
@@ -1545,7 +1570,10 @@ function ImpactPage() {
           </Link>
         </div>
       </Reveal>
-    </div></div>
+        </div>
+      </section>
+
+    </div>
   );
 }
 
