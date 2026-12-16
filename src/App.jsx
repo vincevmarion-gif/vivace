@@ -836,7 +836,7 @@ function WelcomeBanner({ onClose }) {
 // independently, so the €1-per-bottle math stays correct everywhere.
 function ImpactCounter() {
   const L = useL();
-  const [bottlesPurchased] = useState(122); // TODO: connect to real sales data later
+  const [bottlesPurchased] = useState(222); // batch 1 (122) + batch 2 (100); TODO: connect to real sales data later
   const totalDonated = bottlesPurchased * 1;
 
   return (
@@ -850,7 +850,7 @@ function ImpactCounter() {
           >
             {bottlesPurchased.toLocaleString("nl-NL")}
           </p>
-          <p className="text-white/50 text-xs uppercase tracking-wider mt-2">{L("Flessen in onze eerste batch", "Bottles in our first batch")}</p>
+          <p className="text-white/50 text-xs uppercase tracking-wider mt-2">{L("Flessen in batch 1 en 2", "Bottles in batches 1 and 2")}</p>
         </div>
         <div>
           <p
@@ -859,14 +859,14 @@ function ImpactCounter() {
           >
             {`€${totalDonated.toLocaleString("nl-NL", { minimumFractionDigits: 0 })}`}
           </p>
-          <p className="text-white/50 text-xs uppercase tracking-wider mt-2">{L("Gereserveerd voor Stichting Ambulance Wens", "Reserved for Stichting Ambulance Wens")}</p>
+          <p className="text-white/50 text-xs uppercase tracking-wider mt-2">{L("Gedoneerd aan Stichting Ambulance Wens", "Donated to Stichting Ambulance Wens")}</p>
         </div>
       </div>
       <p className="text-white/50 text-[15px] mt-8 max-w-sm mx-auto">
         {L("€1 per fles, rechtstreeks naar Stichting Ambulance Wens.", "€1 per bottle, straight to Stichting Ambulance Wens.")}
       </p>
       <p className="text-white/50 text-xs mt-3 italic">
-        {L("We werken dit per batch bij en maken het bedrag aan het einde van het jaar in één keer over.", "We update this per batch and transfer the amount in one go at the end of the year.")}
+        {L("Onze eerste donatie is in december 2026 overgemaakt. Wat we daarna apart zetten, tellen we hier bij op.", "Our first donation was transferred in December 2026. Whatever we set aside after that, we add up here.")}
       </p>
     </div>
   );
@@ -1471,7 +1471,7 @@ function ImpactPage() {
               {L("Deze keuze is bewust. Een laatste wens vervullen, nog één keer naar het strand, het stadion, of gewoon nog één keer thuis, het raakt precies waar Vivace voor staat: het leven vieren en betekenisvolle momenten mogelijk maken, hoe klein of groot ook.", "This choice is deliberate. Fulfilling a last wish, one more time to the beach, the stadium, or simply home one more time, touches exactly what Vivace stands for: celebrating life and making meaningful moments possible, however small or big.")}
             </p>
             <p>
-              {L("Vanaf nu gaat €1 per fles Vivace naar Stichting Ambulance Wens. Aan het einde van ons eerste volledige verkoopjaar maken we het opgespaarde bedrag in één keer over, en delen we hier precies hoeveel dat geworden is.", "From now on, €1 per bottle of Vivace goes to Stichting Ambulance Wens. At the end of our first full year we transfer the saved amount in one go, and we will share here exactly how much it turned out to be.")}
+              {L("€1 per fles Vivace gaat naar Stichting Ambulance Wens. In december 2026 hebben we de eerste €222 overgemaakt, en voortaan dragen we het opgespaarde bedrag jaarlijks in één keer af.", "€1 per bottle of Vivace goes to Stichting Ambulance Wens. In December 2026 we transferred the first €222, and from now on we transfer the saved amount in one go every year.")}
             </p>
           </div>
 
@@ -1494,20 +1494,21 @@ function ImpactPage() {
         <div className="grid md:grid-cols-[1fr_1.7fr] gap-x-16">
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4 md:col-start-1 md:row-start-1">{L("Waar we nu staan", "Where we stand now")}</p>
           <h2 className="font-serif text-3xl md:text-4xl leading-tight mb-6 md:col-start-1 md:row-start-2 self-start" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-            {L("Eerlijk over waar we in het proces zitten", "Honest about where we are in the process")}
+            {L("Onze eerste donatie is gedaan", "Our first donation has been made")}
           </h2>
           <div className="space-y-4 text-white/55 leading-relaxed text-base md:col-start-2 md:row-start-1 md:row-span-3">
             <p>
-              {L("Vivace is jong, en dat geldt ook voor ons impactmodel. We weten nu wélk project we steunen, maar een eerste donatiebedrag kunnen we nog niet laten zien. Dat komt aan het einde van dit eerste volledige verkoopjaar. Wat we nu al vastleggen is hóe het werkt, zodat we onszelf daar later aan kunnen houden.", "Vivace is young, and so is our impact model. We now know which project we support, but we cannot show a first donation amount yet. That comes at the end of this first full year. What we are already putting in place is how it works, so we can hold ourselves to it later.")}
+              {L("In december 2026 hebben we €222 overgemaakt aan Stichting Ambulance Wens: €1 per ingekochte fles, voor alle 222 flessen uit batch 1 en 2. Geen schatting, maar het bedrag dat we hier eerder als gereserveerd lieten zien.", "In December 2026 we transferred €222 to Stichting Ambulance Wens: €1 per bottle bought in, for all 222 bottles from batches 1 and 2. Not an estimate, but the amount we previously showed here as reserved.")}
             </p>
             <p>
-              {L("Zodra de eerste donatie een feit is, delen we hier en via onze", "As soon as the first donation has been made, we will share it here and via our")}{" "}
-              <Link to="/blog" className="text-[#D4AF37] border-b border-[#D4AF37]/40 hover:border-[#D4AF37] transition-colors">
+              {L("Wat we vanaf nu apart zetten, tellen we hier bij op en dragen we weer af. Lees het hele verhaal op onze", "Whatever we set aside from now on, we add up here and pass on again. Read the full story on our")}{" "}
+              <Link to="/blog/eerste-donatie-ambulance-wens" className="text-[#D4AF37] border-b border-[#D4AF37]/40 hover:border-[#D4AF37] transition-colors">
                 {L("blog", "blog")}
-              </Link>{" "}{L("precies hoeveel we hebben gedoneerd.", "exactly how much we have donated.")}
+              </Link>.
             </p>
           </div>
         </div>
+        <img src="/images/vivace-donatie-overhandiging.jpg" alt={L("Overhandiging van de cheque van €222 aan Stichting Ambulance Wens", "Handing over the €222 cheque to Stichting Ambulance Wens")} loading="lazy" decoding="async" className="mt-12 w-full aspect-[3/2] object-cover border border-[#D4AF37]/25" style={{ objectPosition: "50% 30%" }} />
       </Reveal>
         </div>
       </section>
@@ -1546,7 +1547,7 @@ function ImpactPage() {
               {L("Voor supermarkten, slijterijen, horecazaken en andere partners is voorspelbaarheid belangrijk. Daarom houden we het donatiemodel eenvoudig en consistent: een vast bedrag per fles, ongeacht de verkoopprijs die jij hanteert, en communicatie die nooit verder gaat dan wat we daadwerkelijk hebben gedaan.", "For supermarkets, liquor stores, restaurants and other partners, predictability matters. That is why we keep the donation model simple and consistent: a fixed amount per bottle, regardless of the retail price you charge, and communication that never goes further than what we have actually done.")}
             </p>
             <p>
-              {L("We claimen geen donaties die nog niet zijn gedaan. Wat we wél beloven: zodra er resultaten zijn, delen we ze openlijk, met jou, en met de consument die de fles bij jou koopt.", "We do not claim donations that have not been made yet. What we do promise: as soon as there are results, we share them openly, with you, and with the consumer who buys the bottle from you.")}
+              {L("We claimen geen donaties die nog niet zijn gedaan. Onze eerste donatie van €222 is overgemaakt, en ook wat daarna komt delen we openlijk, met jou, en met de consument die de fles bij jou koopt.", "We do not claim donations that have not been made yet. Our first donation of €222 has been transferred, and whatever comes next we share openly too, with you, and with the consumer who buys the bottle from you.")}
             </p>
           </div>
         </div>
@@ -2156,7 +2157,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: "Is er al een donatie gedaan?",
-        a: "Nog niet. We doneren eenmaal per jaar het volledige, opgespaarde bedrag in één keer aan Stichting Ambulance Wens, zodat de impact groter en betekenisvoller is. De eerste donatie volgt aan het einde van ons eerste volledige verkoopjaar.",
+        a: "Ja. In december 2026 hebben we €222 overgemaakt aan Stichting Ambulance Wens: €1 per ingekochte fles, voor batch 1 en 2. Voortaan doneren we eenmaal per jaar het volledige, opgespaarde bedrag in één keer, zodat de impact groter en betekenisvoller is. Lees meer op onze Onze Impact-pagina.",
       },
     ],
   },
@@ -2189,7 +2190,7 @@ const FAQ_EN = [
       { q: "How does Vivace's donation model work?", a: "For every bottle of Vivace we donate €1 to Stichting Ambulance Wens. A fixed amount, per bottle, independent of margin or turnover. We set it aside as soon as we buy in each batch. Read more on our Our Impact page." },
       { q: "Why a fixed amount per bottle instead of a percentage of profit?", a: "A fixed amount is transparent and predictable, for ourselves, for our retail and hospitality partners, and for you as a consumer. It also makes the model scalable: the more bottles we sell, the more impact we make, without it depending on how a quarter looks financially." },
       { q: "Which project does Vivace support?", a: "Vivace supports Stichting Ambulance Wens, which fulfils the last wish of terminally ill, bedridden patients with free ambulance transport, often within a single day. Read more about this partnership on our Our Impact page." },
-      { q: "Has a donation been made yet?", a: "Not yet. We donate the full saved amount in one go, once a year, to Stichting Ambulance Wens, so the impact is bigger and more meaningful. The first donation follows at the end of our first full year of sales." },
+      { q: "Has a donation been made yet?", a: "Yes. In December 2026 we transferred €222 to Stichting Ambulance Wens: €1 per bottle bought in, for batches 1 and 2. From now on we donate the full saved amount in one go, once a year, so the impact is bigger and more meaningful. Read more on our Our Impact page." },
     ],
   },
 ];
@@ -2291,6 +2292,34 @@ const BLOG_CATEGORIES = [
 ];
 
 const BLOG_POSTS = [
+  {
+    "id": "eerste-donatie-ambulance-wens",
+    "type": "nieuws",
+    "title": "Onze eerste donatie: €222 voor Stichting Ambulance Wens",
+    "date": "2026-12-16",
+    "image": "/images/vivace-donatie-overhandiging.jpg",
+    "cardImage": "/images/vivace-donatie-overhandiging.jpg",
+    "excerpt": "De eerste cheque is overhandigd: €222 voor Stichting Ambulance Wens, €1 per fles voor batch 1 en 2.",
+    "body": [
+      "Het is zover: onze eerste donatie is gedaan. €222 voor Stichting Ambulance Wens, €1 per ingekochte fles uit batch 1 en 2.",
+      "We zetten die €1 al apart zodra we een batch inkopen. Aan het einde van het jaar tellen we alles op en maken we het volledige bedrag in één keer over. Zo houden we het overzicht helder en kan één substantieel bedrag echt iets betekenen.",
+      "De cheque hebben we persoonlijk overhandigd bij Stichting Ambulance Wens, naast een van hun ambulances.",
+      "Bedankt aan iedereen die een fles Vivace kocht, serveerde of deelde. Dit is jullie bijdrage. Wat we vanaf nu apart zetten, delen we ook weer hier."
+    ],
+    "links": [
+      {
+        "label": "Lees over ons impactmodel",
+        "href": "https://www.drinkvivace.nl/onze-impact"
+      },
+      {
+        "label": "Bezoek Stichting Ambulance Wens",
+        "href": "https://www.ambulancewens.nl"
+      }
+    ],
+    "gallery": [
+      "/images/vivace-donatie-cheque.jpg"
+    ]
+  },
   {
     "id": "batch-2-nieuw-etiket",
     "type": "nieuws",
@@ -3748,7 +3777,7 @@ function TermsPage() {
           Algemene voorwaarden
         </h1>
         <p className="text-white/50 max-w-lg mb-14">
-          Laatst bijgewerkt: 2 oktober 2026. Deze voorwaarden zijn van toepassing op het gebruik van deze
+          Laatst bijgewerkt: 16 december 2026. Deze voorwaarden zijn van toepassing op het gebruik van deze
           website en op de informatie die hierop wordt aangeboden.
         </p>
       </Reveal>
@@ -3786,8 +3815,8 @@ function TermsPage() {
           <p>
             Vivace doneert €1 per fles aan Stichting Ambulance Wens. Dit bedrag is
             vast en wordt niet beïnvloed door de verkoopprijs die door individuele verkooppunten
-            wordt gehanteerd. De op deze website weergegeven tellers (aantal flessen in de eerste batch en
-            het gereserveerde bedrag) zijn indicatief en worden per batch bijgewerkt; zie ook onze{" "}
+            wordt gehanteerd. De op deze website weergegeven tellers (aantal flessen in batch 1 en 2 en
+            het gedoneerde bedrag) zijn indicatief en worden per batch bijgewerkt; zie ook onze{" "}
             <Link to="/onze-impact" className="text-[#D4AF37] border-b border-[#D4AF37]/40 hover:border-[#D4AF37] transition-colors">
               Onze Impact-pagina
             </Link>{" "}
