@@ -1591,6 +1591,8 @@ function PressPage() {
     { src: "/images/vivace-can-hero.jpg", label: L("Vivace Limoncello Spritz, blikje", "Vivace Limoncello Spritz, can") },
     { src: "/images/vivace-van-nelle-fabriek.jpg", label: L("Van Nelle Fabriek, productielocatie", "Van Nelle Factory, production site") },
     { src: "/images/vivace-colosseum-banner.jpg", label: L("Colosseum, merkbeeld", "Colosseum, brand image") },
+    { src: "/images/vivace-donatie-overhandiging.jpg", label: L("Overhandiging eerste donatie, december 2026", "Handing over the first donation, December 2026") },
+    { src: "/images/vivace-donatie-cheque.jpg", label: L("Cheque van €222 voor Stichting Ambulance Wens", "€222 cheque for Stichting Ambulance Wens") },
   ];
 
   const logos = [
@@ -1632,6 +1634,12 @@ function PressPage() {
             </p>
             <p>
               {L("Voor elke fles gaat", "For every bottle,")} <strong className="text-white/85">{L("€1 naar Stichting Ambulance Wens", "€1 goes to Stichting Ambulance Wens")}</strong>{L(", die de laatste wens van terminale, bedlegerige patiënten vervult met kosteloos ambulancevervoer. Een vast bedrag per fles, transparant en onafhankelijk van de verkoopprijs.", ", which fulfils the last wish of terminally ill, bedridden patients with free ambulance transport. A fixed amount per bottle, transparent and independent of the retail price.")}
+            </p>
+            <p>
+              {L("In december 2026 maakte Vivace de eerste donatie over: €222 voor Stichting Ambulance Wens, €1 per ingekochte fles uit batch 1 en 2. De cheque werd overhandigd in Rhoon.", "In December 2026 Vivace made its first donation: €222 for Stichting Ambulance Wens, €1 per bottle bought in from batches 1 and 2. The cheque was handed over in Rhoon.")}{" "}
+              <Link to="/blog/eerste-donatie-ambulance-wens" className="text-[#D4AF37] border-b border-[#D4AF37]/40 hover:border-[#D4AF37] transition-colors">
+                {L("Lees het bericht →", "Read the post →")}
+              </Link>
             </p>
             <p>
               {L("Het idee voor Vivace ontstond tijdens een reis naar Rome. De naam komt uit de muziek: \"vivace\" is Italiaans voor \"speel met leven en energie.\"", "The idea for Vivace was born on a trip to Rome. The name comes from music: \"vivace\" is Italian for \"play with life and energy.\"")}
