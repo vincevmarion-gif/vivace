@@ -1662,7 +1662,7 @@ function PressPage() {
               ["Product", "Vivace Limoncello, 500ml, 30% ALC/VOL"],
               [L("Ingrediënten", "Ingredients"), L("Biologische Sorrento-citroenen, suiker, graanalcohol en water", "Organic Sorrento lemons, sugar, grain alcohol and water")],
               [L("Geproduceerd door", "Produced by"), L("Stokerij Klopman, Van Nelle Fabriek, Rotterdam", "Stokerij Klopman, Van Nelle Factory, Rotterdam")],
-              [L("Bedrijf", "Company"), L("VVM Trading (eenmanszaak), KVK 86618806", "VVM Trading (sole proprietorship), KVK 86618806")],
+              [L("Bedrijf", "Company"), L("VVM Trading, KVK 86618806", "VVM Trading, KVK 86618806")],
               [L("Impactmodel", "Impact model"), L("€1 per fles naar Stichting Ambulance Wens", "€1 per bottle to Stichting Ambulance Wens")],
               ["Tagline", L("Drink anders. Geniet anders.", "Drink different. Enjoy different.")],
             ].map(([label, value]) => (
@@ -3696,7 +3696,7 @@ function PrivacyPage() {
       <Reveal delay={100}>
         <LegalSection title="1. Wie zijn wij">
           <p>
-            Vivace Limoncello wordt geëxploiteerd door VVM Trading (eenmanszaak), ingeschreven bij de
+            Vivace Limoncello wordt geëxploiteerd door VVM Trading, ingeschreven bij de
             Kamer van Koophandel onder nummer 86618806, gevestigd op Loevestein 18, 3171JD Poortugaal,
             Nederland. Voor vragen over dit privacybeleid kun je contact opnemen via
             drinkvivace@gmail.com.
@@ -3793,7 +3793,7 @@ function TermsPage() {
       <Reveal delay={100}>
         <LegalSection title="1. Wie zijn wij">
           <p>
-            Vivace Limoncello wordt geëxploiteerd door VVM Trading (eenmanszaak), ingeschreven
+            Vivace Limoncello wordt geëxploiteerd door VVM Trading, ingeschreven
             bij de Kamer van Koophandel onder nummer 86618806, gevestigd op Loevestein 18, 3171JD
             Poortugaal, Nederland. BTW-identificatienummer: NL004279162B10.
           </p>
