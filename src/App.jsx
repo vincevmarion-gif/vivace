@@ -2299,12 +2299,12 @@ const BLOG_POSTS = [
     "date": "2026-12-16",
     "image": "/images/vivace-donatie-overhandiging.jpg",
     "cardImage": "/images/vivace-donatie-overhandiging.jpg",
-    "excerpt": "De eerste cheque is overhandigd: €222 voor Stichting Ambulance Wens, €1 per fles voor batch 1 en 2.",
+    "excerpt": "Maandag overhandigden we de eerste cheque: €222 voor Stichting Ambulance Wens, in Rhoon bij de ambulance zelf.",
     "body": [
-      "Het is zover: onze eerste donatie is gedaan. €222 voor Stichting Ambulance Wens, €1 per ingekochte fles uit batch 1 en 2.",
-      "We zetten die €1 al apart zodra we een batch inkopen. Aan het einde van het jaar tellen we alles op en maken we het volledige bedrag in één keer over. Zo houden we het overzicht helder en kan één substantieel bedrag echt iets betekenen.",
-      "De cheque hebben we persoonlijk overhandigd bij Stichting Ambulance Wens, naast een van hun ambulances.",
-      "Bedankt aan iedereen die een fles Vivace kocht, serveerde of deelde. Dit is jullie bijdrage. Wat we vanaf nu apart zetten, delen we ook weer hier."
+      "Vanaf de eerste fles hebben we één belofte gedaan: €1 per fles gaat naar Stichting Ambulance Wens. Maandag 14 december hebben we de eerste cheque overhandigd, in Rhoon bij de ambulance zelf: €222.",
+      "Ook batch 2 zit in dit bedrag. Die is geproduceerd bij Stokerij Klopman en maandag hebben we hem opgehaald. Batch 1 is er helemaal doorheen gegaan. Elke fles die jullie dronken, cadeau deden of deelden, heeft hieraan bijgedragen.",
+      "Stichting Ambulance Wens vervult laatste wensen. Dat Vivace daar een klein stukje aan mag bijdragen, maakt elke fles voor ons meer dan alleen limoncello.",
+      "Bedankt dat jullie Vivace mogelijk maken. Drink anders. Geniet anders."
     ],
     "links": [
       {
