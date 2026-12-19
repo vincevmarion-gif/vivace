@@ -322,6 +322,16 @@ const STOCKISTS = [
     lng: null,
     products: ["limoncello"],
   },
+  {
+    name: "Nursia Wijnbar",
+    type: "Restaurant",
+    address: "Scheepstimmermanslaan 5B",
+    postcode: "3016 AC",
+    city: "Rotterdam",
+    lat: null,
+    lng: null,
+    products: ["limoncello"],
+  },
 ];
 
 // Detects placeholder entries in STOCKISTS (bracketed names like
@@ -1018,7 +1028,7 @@ function HomePage() {
   const serif = { fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 };
   const more = "inline-flex items-center gap-1.5 text-[#D4AF37] text-xs uppercase tracking-[0.2em] border-b border-[#D4AF37]/40 pb-1 hover:border-[#D4AF37] transition-colors";
   const recipes = [["spritz-klassiek", "/images/vivace-spritz-klassiek-hero.jpg", "Limoncello Spritz"], ["vivace-tonic", "/images/vivace-tonic-hero.jpg", "Vivace Tonic"], ["vivace-basil-smash", "/images/vivace-basil-smash-hero.jpg", "Basil Smash"], ["vivace-mule", "/images/vivace-mule-hero.jpg", "Vivace Mule"]];
-  const shops = [["/images/vivace-plus-winkel.jpg", "PLUS Rick Hoogendoorn", "Poortugaal"], ["/images/vivace-van-dijk-winkel.jpg", "Wijnhandel Van Dijk", "Schiedam"], ["/images/vivace-colins-winkel.jpg", "Colins Slijterij & Wijnwinkel", "Vlaardingen"]];
+  const shops = [["/images/vivace-plus-winkel.jpg", "PLUS Rick Hoogendoorn", "Poortugaal"], ["/images/vivace-van-dijk-winkel.jpg", "Wijnhandel Van Dijk", "Schiedam"], ["/images/vivace-colins-winkel.jpg", "Colins Slijterij & Wijnwinkel", "Vlaardingen"], ["/images/vivace-nursia-winkel.jpg", "Nursia Wijnbar", "Rotterdam"]];
   return (
     <div>
       <section className="grid md:grid-cols-2 md:min-h-[100svh] relative overflow-hidden">
@@ -1123,7 +1133,7 @@ function HomePage() {
       <section className="px-6 md:px-14 py-24 border-t border-[#D4AF37]/25">
         <div className="max-w-6xl mx-auto">
           <Reveal><h2 className="text-4xl md:text-6xl mb-12" style={serif}>{L("Waar te proeven", "Where to taste")}</h2></Reveal>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {shops.map(([img, name, city], k) => (
               <Reveal key={name} delay={k * 100}>
                 <div className="bg-[#102338] border border-[#D4AF37]/25">
@@ -1206,12 +1216,13 @@ function StoresPage() {
     "PLUS Rick Hoogendoorn": "/images/vivace-plus-winkel.jpg",
     "Wijnhandel Van Dijk": "/images/vivace-van-dijk-winkel.jpg",
     "Colins Slijterij & Wijnwinkel": "/images/vivace-colins-winkel.jpg",
+    "Nursia Wijnbar": "/images/vivace-nursia-winkel.jpg",
   };
   const realStockists = STOCKISTS.filter((s) => !isPlaceholderStockist(s));
 
   return (
     <div>
-      <PageBanner imgs={["/images/vivace-plus-winkel.jpg", "/images/vivace-van-dijk-winkel.jpg", "/images/vivace-colins-winkel.jpg"]} pos="50% 30%" />
+      <PageBanner imgs={["/images/vivace-plus-winkel.jpg", "/images/vivace-van-dijk-winkel.jpg", "/images/vivace-colins-winkel.jpg", "/images/vivace-nursia-winkel.jpg"]} pos="50% 30%" />
       <div className="-mt-20 relative pb-24 px-6 md:px-14 max-w-6xl mx-auto">
         <Reveal>
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Verkooppunten", "Stockists")}</p>
@@ -1231,7 +1242,7 @@ function StoresPage() {
         ) : (
           <>
             <Reveal delay={50}><div className="mb-8"><p className="text-white/60 text-[15px] mb-3">{L("Klik op een pin voor meer informatie over het verkooppunt.", "Click a pin for more information about the stockist.")}</p><StoresMap stockists={realStockists} /></div></Reveal>
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 gap-6">
               {realStockists.map((s, i) => (
                 <Reveal key={s.name} delay={i * 100}>
                   <div className="group h-full flex flex-col bg-[#102338] border border-[#D4AF37]/25">
@@ -1806,7 +1817,7 @@ function HorecaPage() {
           {[
             [L("Een verhaal om te vertellen", "A story to tell"), L("Ambachtelijk gemaakt in de Van Nelle Fabriek, met €1 per fles voor Stichting Ambulance Wens.", "Handcrafted in the Van Nelle Factory, with €1 per bottle for Stichting Ambulance Wens.")],
             [L("Klaar voor de kaart", "Ready for your menu"), L("Recepten voor spritz, tonic, mule en meer staan al klaar.", "Recipes for spritz, tonic, mule and more are ready.")],
-            [L("Al in de winkel", "Already in stores"), L("Te vinden bij PLUS Rick Hoogendoorn, Wijnhandel Van Dijk en Colins Slijterij & Wijnwinkel.", "Found at PLUS Rick Hoogendoorn, Wijnhandel Van Dijk and Colins Slijterij & Wijnwinkel.")],
+            [L("Al in de winkel", "Already in stores"), L("Te vinden bij PLUS Rick Hoogendoorn, Wijnhandel Van Dijk, Colins Slijterij & Wijnwinkel en Nursia Wijnbar.", "Found at PLUS Rick Hoogendoorn, Wijnhandel Van Dijk, Colins Slijterij & Wijnwinkel and Nursia Wijnbar.")],
           ].map(([t, d]) => (
             <li key={t} className="border-l border-[#D4AF37]/40 pl-5">
               <p className="font-serif text-2xl text-[#D4AF37]" style={{ fontFamily: "'Cormorant Garamond', serif" }}>{t}</p>
@@ -2301,6 +2312,25 @@ const BLOG_CATEGORIES = [
 
 const BLOG_POSTS = [
   {
+    id: "verkooppunt-nursia-wijnbar-rotterdam",
+    type: "verkooppunt",
+    title: "Vivace staat nu in Rotterdam: ons eerste restaurant, Nursia Wijnbar",
+    date: "2026-12-19",
+    image: "/images/vivace-nursia-winkel.jpg",
+    excerpt: "Vivace Limoncello staat nu bij Nursia Wijnbar, Scheepstimmermanslaan 5B in Rotterdam. Ons allereerste restaurant.",
+    body: [
+      "Vivace staat nu in Rotterdam, en voor het eerst ook in een restaurant! Vanaf nu vind je onze limoncello bij Nursia Wijnbar aan de Scheepstimmermanslaan 5B.",
+      "Nursia is een wijnbar waar gastvrijheid, beleving en aandacht voor mensen centraal staan. Dat past precies bij Vivace: een Italiaans recept met een Nederlands hart, om samen van te genieten.",
+      "Tonya en Saskia, bedankt voor jullie warme ontvangst en het fijne gesprek. Het is echt supertof dat Vivace bij jullie mag staan.",
+      "Proef Vivace bij Nursia Wijnbar in Rotterdam, 3016 AC. Voor elke fles gaat €1 naar Stichting Ambulance Wens.",
+      "Wil je Vivace ook in jouw winkel of horecazaak? Meld je aan via onze horeca-pagina.",
+    ],
+    gallery: [
+      "/images/vivace-nursia-schap.jpg",
+      "/images/vivace-nursia-tonya-saskia.jpg",
+    ],
+  },
+  {
     "id": "eerste-donatie-ambulance-wens",
     "type": "nieuws",
     "title": "Onze eerste donatie: €222 voor Stichting Ambulance Wens",
@@ -2363,7 +2393,7 @@ const BLOG_POSTS = [
     "body": [
       "Zoek je een cadeau dat net even anders is? Geef een ingepakte fles Vivace Limoncello en maak het af met onze limoncello kruidnoten.",
       "Ook na pakjesavond een mooi cadeau voor de feestdagen.",
-      "Je vindt Vivace bij PLUS Rick Hoogendoorn (Poortugaal), Wijnhandel van Dijk (Schiedam) en Colins Slijterij & Wijnwinkel (Vlaardingen)."
+      "Je vindt Vivace bij PLUS Rick Hoogendoorn (Poortugaal), Wijnhandel van Dijk (Schiedam), Colins Slijterij & Wijnwinkel (Vlaardingen) en Nursia Wijnbar (Rotterdam)."
     ],
     "links": [
       {
