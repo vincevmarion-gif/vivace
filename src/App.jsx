@@ -376,16 +376,30 @@ function StoresMap({ stockists }) {
           if (c) { setGeo((g) => ({ ...g, [s.name]: JSON.parse(c) })); return; }
         } catch { /* geen opslag */ }
         await new Promise((r) => setTimeout(r, 1100 * i));
-        try {
-          const q = encodeURIComponent(`${s.address} ${s.postcode} ${s.city}, Nederland`.replace(/\s+/g, " "));
-          const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${q}`);
-          const d = await res.json();
-          if (!off && d[0]) {
-            const c = { lat: parseFloat(d[0].lat), lng: parseFloat(d[0].lon) };
-            try { sessionStorage.setItem(key, JSON.stringify(c)); } catch { /* geen opslag */ }
-            setGeo((g) => ({ ...g, [s.name]: c }));
-          }
-        } catch { /* zonder pin als opzoeken mislukt */ }
+        // Meerdere pogingen: eerst het volledige adres, dan zonder huisnummertoevoeging
+        // (5B wordt 5), dan alleen straat en stad. Zo vinden we ook adressen waar
+        // OpenStreetMap de toevoeging of postcode niet kent.
+        const base = (s.address || "").replace(/\s+/g, " ").trim();
+        const noSuffix = base.replace(/(\d+)\s*[A-Za-z]?$/, "$1");
+        const street = base.replace(/\s*\d.*$/, "");
+        const attempts = [
+          `${base} ${s.postcode} ${s.city}, Nederland`,
+          `${noSuffix} ${s.city}, Nederland`,
+          `${street} ${s.city}, Nederland`,
+        ].map((t) => t.replace(/\s+/g, " "));
+        for (let a = 0; a < attempts.length && !off; a++) {
+          try {
+            if (a > 0) await new Promise((r) => setTimeout(r, 1100));
+            const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(attempts[a])}`);
+            const d = await res.json();
+            if (d && d[0]) {
+              const c = { lat: parseFloat(d[0].lat), lng: parseFloat(d[0].lon) };
+              try { sessionStorage.setItem(key, JSON.stringify(c)); } catch { /* geen opslag */ }
+              setGeo((g) => ({ ...g, [s.name]: c }));
+              break;
+            }
+          } catch { /* volgende poging */ }
+        }
       });
     return () => { off = true; };
   }, [stockists]);
