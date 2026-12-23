@@ -334,6 +334,9 @@ const STOCKISTS = [
   },
 ];
 
+// Relatiegeschenkpartner: staat wel op de kaart (eigen pin), niet tussen de verkooppunten.
+const GIFT_PARTNER = { name: "LICHTNL", type: "Relatiegeschenk · geen verkooppunt", address: "Zweth 30", postcode: "2991 LH", city: "Barendrecht", lat: null, lng: null, gift: true };
+
 // Detects placeholder entries in STOCKISTS (bracketed names like
 // "[Naam supermarkt]") so the UI can show an honest "coming soon" state
 // instead of fake-looking store names until real stockists are filled in.
@@ -427,9 +430,16 @@ function StoresMap({ stockists }) {
       iconAnchor: [15, 40],
       popupAnchor: [0, -36],
     });
+    const giftIcon = window.L.divIcon({
+      className: "",
+      html: '<svg width="30" height="40" viewBox="0 0 30 40" style="filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))"><path d="M15 1C7 1 1 7.2 1 15c0 10.5 14 24 14 24s14-13.5 14-24C29 7.2 23 1 15 1z" fill="#0a1628" stroke="#D4AF37" stroke-width="2"/><path d="M8 13h14v3H8zM9.5 16h11v6h-11zM15 13c-6-1-4-7 0 0 4-7 6-1 0 0z" fill="#D4AF37"/></svg>',
+      iconSize: [30, 40],
+      iconAnchor: [15, 40],
+      popupAnchor: [0, -36],
+    });
     const valid = placed.filter((s) => typeof s.lat === "number" && typeof s.lng === "number");
     valid.forEach((s) => {
-      const marker = window.L.marker([s.lat, s.lng], { icon: goldIcon })
+      const marker = window.L.marker([s.lat, s.lng], { icon: s.gift ? giftIcon : goldIcon })
         .addTo(mapInstance.current)
         .bindPopup(
           `<strong style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#D4AF37">${s.name}</strong><br/><span style="opacity:.7">${s.type}</span><br/>${s.address}${s.postcode ? ", " + s.postcode : ""} ${s.city}<br/><a href="${mapsLinkUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Route</a>`
@@ -1255,7 +1265,7 @@ function StoresPage() {
           </Reveal>
         ) : (
           <>
-            <Reveal delay={50}><div className="mb-8"><p className="text-white/60 text-[15px] mb-3">{L("Klik op een pin voor meer informatie over het verkooppunt.", "Click a pin for more information about the stockist.")}</p><StoresMap stockists={realStockists} /></div></Reveal>
+            <Reveal delay={50}><div className="mb-8"><p className="text-white/60 text-[15px] mb-3">{L("Klik op een pin voor meer informatie over het verkooppunt.", "Click a pin for more information about the stockist.")}</p><StoresMap stockists={[...realStockists, GIFT_PARTNER]} /><p className="text-white/50 text-[13px] mt-3">{L("Goud: verkooppunt. Navy met cadeautje: relatiegeschenk, hier is Vivace niet te koop.", "Gold: stockist. Navy with gift: business gift partner, Vivace is not sold there.")}</p></div></Reveal>
             <div className="grid md:grid-cols-2 gap-6">
               {realStockists.map((s, i) => (
                 <Reveal key={s.name} delay={i * 100}>
@@ -1279,6 +1289,19 @@ function StoresPage() {
             </div>
           </>
         )}
+
+        <Reveal delay={100}>
+          <div className="mt-16 grid md:grid-cols-2 bg-[#102338] border border-[#D4AF37]">
+            <img src="/images/vivace-lichtnl.jpg" alt="Vivace in de kerstpakketten van LICHTNL" loading="lazy" decoding="async" className="w-full h-full aspect-[4/5] object-cover" style={{ objectPosition: "50% 100%" }} />
+            <div className="p-8 md:p-12 flex flex-col justify-center items-start">
+              <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Vivace als relatiegeschenk", "Vivace as a business gift")}</p>
+              <h2 className="font-serif text-3xl md:text-5xl leading-tight mb-5" style={serif}>{L("In de kerstpakketten van ", "In the Christmas hampers of ")}<em className="text-[#D4AF37]">LICHTNL.</em></h2>
+              <p className="text-white/60 mb-8 max-w-md">{L("Een bijzondere samenwerking: dit jaar is Vivace onderdeel van de kerstpakketten van LICHTNL. Ook Vivace als cadeau voor je team of relaties?", "A special partnership: this year Vivace is part of the LICHTNL Christmas hampers. Would you like Vivace as a gift for your team or business relations?")}</p>
+              <Link to="/contact" className="px-8 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#D4AF37] text-black hover:bg-[#E0C158] transition-colors inline-flex items-center gap-2 mb-6">{L("Stuur ons een bericht", "Send us a message")} <ChevronRight size={14} /></Link>
+              <Link to="/blog/vivace-kerstpakketten-lichtnl" className="text-[#D4AF37] text-xs uppercase tracking-[0.2em] border-b border-[#D4AF37]/40 pb-1">{L("Lees het verhaal", "Read the story")}</Link>
+            </div>
+          </div>
+        </Reveal>
 
         <Reveal delay={100}>
           <div className="mt-16 border border-[#D4AF37]/25 px-6 py-12 text-center">
@@ -2325,6 +2348,27 @@ const BLOG_CATEGORIES = [
 ];
 
 const BLOG_POSTS = [
+  {
+    id: "vivace-kerstpakketten-lichtnl",
+    type: "nieuws",
+    title: "Een bijzondere samenwerking: Vivace in de kerstpakketten van LICHTNL",
+    date: "2026-12-23",
+    image: "/images/vivace-lichtnl.jpg",
+    cardImage: "/images/vivace-lichtnl-fles.jpg",
+    excerpt: "Met trots delen we dat Vivace dit jaar onderdeel is van de kerstpakketten van LICHTNL.",
+    body: [
+      "Met trots delen we dat Vivace dit jaar onderdeel is van de kerstpakketten van LICHTNL, een Nederlands bedrijf in projectverlichting op maat uit Barendrecht.",
+      "Een speciaal woord van dank aan Theo van der Velden, eigenaar van LICHTNL, voor het vertrouwen in ons jonge, ambachtelijke merk. Dat onze limoncello een plek heeft gekregen in jullie kerstpakketten betekent ontzettend veel voor ons.",
+      "Bedankt aan Theo en het hele team van LICHTNL voor deze mooie samenwerking! Op naar nog meer mooie samenwerkingen. 🥂",
+      "Drink anders. Geniet anders.",
+      "Geniet met mate. Alleen voor 18+.",
+    ],
+    links: [
+      { label: "Meer over LICHTNL", href: "https://www.lichtnl.nl" },
+      { label: "Vivace als relatiegeschenk? Stuur ons een bericht", href: "/contact" },
+    ],
+    gallery: ["/images/vivace-lichtnl-fles.jpg"],
+  },
   {
     id: "verkooppunt-nursia-wijnbar-rotterdam",
     type: "verkooppunt",
