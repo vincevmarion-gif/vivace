@@ -1149,11 +1149,11 @@ function HomePage() {
 
       <section className="px-6 md:px-14 py-24 border-t border-[#D4AF37]/25">
         <div className="max-w-6xl mx-auto">
-          <Reveal><h2 className="text-4xl md:text-6xl mb-12" style={serif}>{L("Waar te proeven", "Where to taste")}</h2></Reveal>
+          <Reveal><h2 className="text-4xl md:text-6xl mb-12" style={serif}>{L("Waar te koop en te proeven", "Where to buy and taste")}</h2></Reveal>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {shops.map(([img, name, city], k) => (
               <Reveal key={name} delay={k * 100}>
-                <div className="bg-[#102338] border border-[#D4AF37]/25">
+                <div className="h-full bg-[#102338] border border-[#D4AF37]/25">
                 <div className="aspect-[3/4] overflow-hidden"><img decoding="async" src={img} alt={name} loading="lazy" className="w-full h-full object-cover" /></div>
                 <div className="p-5"><p className="text-2xl" style={serif}>{name}</p><p className="text-white/50 text-[15px]">{city}</p></div>
                 </div>
@@ -1161,6 +1161,17 @@ function HomePage() {
             ))}
           </div>
           <div className="mt-12"><Link to="/verkooppunten" className={more}>{L("Alle verkooppunten", "All stockists")} <ChevronRight size={14} /></Link></div>
+        </div>
+      </section>
+
+      <section className="px-6 md:px-14 py-12 border-t border-[#D4AF37]/25">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+          <img src="/images/vivace-lichtnl-fles.jpg" alt="Vivace in de kerstpakketten van LICHTNL" loading="lazy" decoding="async" className="w-full md:w-56 aspect-[4/3] object-cover" />
+          <div className="flex-1">
+            <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-2">{L("Vivace als relatiegeschenk", "Vivace as a business gift")}</p>
+            <p className="text-2xl md:text-3xl" style={serif}>{L("Ook LICHTNL gaf Vivace mee in de kerstpakketten.", "LICHTNL put Vivace in their Christmas hampers.")}</p>
+          </div>
+          <Link to="/contact?onderwerp=relatiegeschenk" className="self-start md:self-auto px-8 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#D4AF37] text-black hover:bg-[#E0C158] transition-colors inline-flex items-center gap-2">{L("Vraag een voorstel aan", "Request a proposal")} <ChevronRight size={14} /></Link>
         </div>
       </section>
 
@@ -1317,6 +1328,85 @@ function StoresPage() {
   );
 }
 
+// ---------- Ambassadeurs ----------
+// Voeg alleen mensen toe die akkoord zijn en minimaal 25 jaar zijn en lijken (Reclamecode, art. social media).
+// Voorbeeld: { name: "", city: "", photo: "/images/ambassadeur-naam.jpg", quote: "", serve: "", instagram: "https://instagram.com/..." }
+const AMBASSADORS = [];
+
+function AmbassadorsPage() {
+  const L = useL();
+  useSEO({
+    title: "Ambassadeurs | Vivace Limoncello",
+    description: "De gezichten van Vivace. Word ambassadeur van Vivace Limoncello (25+).",
+  });
+  const serif = { fontFamily: "'Cormorant Garamond', serif" };
+  const field = "w-full bg-[#102338] border border-[#D4AF37]/25 px-4 py-3 text-[15px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF37]/50";
+  const [status, setStatus] = useState("idle");
+  const submit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formspree.io/f/mzdnjavv", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      setStatus(res.ok ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
+  };
+  return (
+    <div>
+      <PageBanner imgs={["/images/vivace-spritz-klassiek-hero.jpg", "/images/vivace-tonic-hero.jpg", "/images/vivace-mule-hero.jpg"]} />
+      <div className="-mt-20 relative pb-24 px-6 md:px-14 max-w-6xl mx-auto">
+        <Reveal>
+          <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Ambassadeurs", "Ambassadors")}</p>
+          <h1 className="font-serif text-4xl md:text-6xl mb-6" style={serif}>{L("De gezichten van Vivace.", "The faces of Vivace.")}</h1>
+          <p className="text-white/60 max-w-lg mb-14">{L("Onze ambassadeurs delen Vivace op hun eigen manier en vertellen het verhaal erachter.", "Our ambassadors share Vivace in their own way and tell the story behind it.")}</p>
+        </Reveal>
+
+        {AMBASSADORS.length > 0 && (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+            {AMBASSADORS.map((a) => (
+              <div key={a.name} className="h-full bg-[#102338] border border-[#D4AF37]/25">
+                <img src={a.photo} alt={a.name} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
+                <div className="p-6">
+                  <p className="text-3xl text-[#D4AF37]" style={serif}>{a.name}</p>
+                  <p className="text-white/50 text-[13px] mb-4">{a.city}</p>
+                  <p className="italic text-xl text-white/85 mb-4" style={serif}>“{a.quote}”</p>
+                  <p className="text-white/60 text-[15px] mb-3">{L("Favoriet: ", "Favourite: ")}{a.serve}</p>
+                  {a.instagram && <a href={a.instagram} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] text-xs uppercase tracking-[0.2em]">Instagram</a>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <div className="grid md:grid-cols-2 gap-10 md:gap-20 border-t border-[#D4AF37]/25 pt-14">
+          <div>
+            <h2 className="font-serif text-3xl md:text-4xl mb-5" style={serif}>{L("Word ambassadeur", "Become an ambassador")}</h2>
+            <p className="text-white/60 mb-4">{L("Geniet je van Vivace en sta je achter ons verhaal, met €1 per fles voor Stichting Ambulance Wens? Laat van je horen.", "Do you enjoy Vivace and believe in our story, with €1 per bottle going to Stichting Ambulance Wens? Get in touch.")}</p>
+            <p className="text-white/50 text-[13px]">{L("Ambassadeurs zijn minimaal 25 jaar. Geniet met mate. NIX18.", "Ambassadors are at least 25 years old. Enjoy responsibly. NIX18.")}</p>
+          </div>
+          {status === "sent" ? (
+            <p className="text-[#D4AF37]">{L("Bedankt! We nemen snel contact met je op.", "Thank you! We will be in touch soon.")}</p>
+          ) : (
+            <form onSubmit={submit} className="space-y-4">
+              <input type="hidden" name="_subject" value="Aanmelding ambassadeur — Vivace" />
+              <input className={field} name="naam" required placeholder={L("Naam", "Name")} />
+              <input className={field} name="email" type="email" required placeholder={L("E-mailadres", "Email address")} />
+              <input className={field} name="plaats" required placeholder={L("Woonplaats", "City")} />
+              <input className={field} name="instagram" placeholder="Instagram" />
+              <textarea className={field} name="motivatie" rows={4} required placeholder={L("Waarom Vivace?", "Why Vivace?")} />
+              <label className="flex gap-3 items-start text-white/60 text-[15px]"><input type="checkbox" name="25_of_ouder" value="ja" required className="mt-1.5" />{L("Ik ben 25 jaar of ouder.", "I am 25 or older.")}</label>
+              <button type="submit" disabled={status === "sending"} className="px-8 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#D4AF37] text-black hover:bg-[#E0C158] disabled:opacity-50">{status === "sending" ? L("Versturen...", "Sending...") : L("Meld je aan", "Sign up")}</button>
+              {status === "error" && <p className="text-red-400 text-[13px]">{L("Er ging iets mis. Mail naar drinkvivace@gmail.com.", "Something went wrong. Email drinkvivace@gmail.com.")}</p>}
+            </form>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function AboutPage() {
   const L = useL();
   useSEO({
@@ -1413,6 +1503,7 @@ function AboutPage() {
           >
             {L("Bekijk ons impactmodel", "View our impact model")} <ChevronRight size={14} />
           </Link>
+          <p className="mt-10"><Link to="/ambassadeurs" className="text-[#D4AF37] text-xs uppercase tracking-[0.2em] border-b border-[#D4AF37]/40 pb-1">{L("Maak kennis met onze ambassadeurs", "Meet our ambassadors")}</Link></p>
         </div>
       </Reveal>
     </div></div>
@@ -4632,6 +4723,7 @@ function Footer() {
         { path: "/horeca", label: L("Horeca", "Hospitality") },
         { path: "/pers", label: L("Pers", "Press") },
         { path: "/reviews", label: L("Reviews", "Reviews") },
+        { path: "/ambassadeurs", label: L("Ambassadeurs", "Ambassadors") },
       ],
     },
     {
@@ -4786,6 +4878,7 @@ function AppShell() {
         <Route path="/producten" element={<ProductsPage cart={cart} />} />
         <Route path="/verkooppunten" element={<StoresPage />} />
         <Route path="/over-ons" element={<AboutPage />} />
+        <Route path="/ambassadeurs" element={<AmbassadorsPage />} />
         <Route path="/onze-impact" element={<ImpactPage />} />
         <Route path="/horeca" element={<HorecaPage />} />
         <Route path="/pers" element={<PressPage />} />
@@ -4805,7 +4898,7 @@ function AppShell() {
       {ageConfirmed === null && <AgeGate onConfirm={handleAgeConfirm} />}
       {ageConfirmed === false && <UnderageBlock />}
 
-      {lang === "en" && !["/", "/producten", "/onze-impact", "/over-ons", "/verkooppunten", "/contact", "/horeca", "/pers", "/faq", "/reviews", "/merch", "/merch/bedankt"].includes(location.pathname) && (
+      {lang === "en" && !["/", "/ambassadeurs", "/producten", "/onze-impact", "/over-ons", "/verkooppunten", "/contact", "/horeca", "/pers", "/faq", "/reviews", "/merch", "/merch/bedankt"].includes(location.pathname) && (
         <div className="fixed bottom-0 inset-x-0 z-40 bg-[#102338] border-t border-[#D4AF37]/25 text-center text-[13px] text-white/70 py-3 px-4">
           This page is currently available in Dutch only. English version coming soon.
         </div>
