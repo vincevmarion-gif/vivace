@@ -1331,7 +1331,11 @@ function StoresPage() {
 // ---------- Ambassadeurs ----------
 // Voeg alleen mensen toe die akkoord zijn en minimaal 25 jaar zijn en lijken (Reclamecode, art. social media).
 // Voorbeeld: { name: "", city: "", photo: "/images/ambassadeur-naam.jpg", quote: "", serve: "", instagram: "https://instagram.com/..." }
-const AMBASSADORS = [];
+const AMBASSADORS = [
+  { name: "Rick Bakker", photo: "/images/ambassadeur-rick.jpg" },
+  { name: "Roan de Jong", photo: "/images/ambassadeur-roan.jpg" },
+  { name: "Dylan de Jongste", photo: "/images/ambassadeur-dylan.jpg" },
+];
 
 function AmbassadorsPage() {
   const L = useL();
@@ -1355,7 +1359,7 @@ function AmbassadorsPage() {
   };
   return (
     <div>
-      <PageBanner imgs={["/images/vivace-spritz-klassiek-hero.jpg", "/images/vivace-tonic-hero.jpg", "/images/vivace-mule-hero.jpg"]} />
+      <PageBanner imgs={["/images/ambassadeurs-team.jpg"]} pos="50% 45%" tall />
       <div className="-mt-20 relative pb-24 px-6 md:px-14 max-w-6xl mx-auto">
         <Reveal>
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Ambassadeurs", "Ambassadors")}</p>
@@ -1370,9 +1374,9 @@ function AmbassadorsPage() {
                 <img src={a.photo} alt={a.name} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
                 <div className="p-6">
                   <p className="text-3xl text-[#D4AF37]" style={serif}>{a.name}</p>
-                  <p className="text-white/50 text-[13px] mb-4">{a.city}</p>
-                  <p className="italic text-xl text-white/85 mb-4" style={serif}>“{a.quote}”</p>
-                  <p className="text-white/60 text-[15px] mb-3">{L("Favoriet: ", "Favourite: ")}{a.serve}</p>
+                  {a.city && <p className="text-white/50 text-[13px] mb-4">{a.city}</p>}
+                  {a.quote && <p className="italic text-xl text-white/85 mb-4" style={serif}>“{a.quote}”</p>}
+                  {a.serve && <p className="text-white/60 text-[15px] mb-3">{L("Favoriet: ", "Favourite: ")}{a.serve}</p>}
                   {a.instagram && <a href={a.instagram} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] text-xs uppercase tracking-[0.2em]">Instagram</a>}
                 </div>
               </div>
