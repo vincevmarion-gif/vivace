@@ -17,13 +17,13 @@ export const PRODUCTS = [
     enabled: true,
     name: { nl: "Vivace T-shirt", en: "Vivace T-shirt" },
     description: {
-      nl: "Navy T-shirt met het Colosseum en het Vivace-woordmerk in goud op de rug. Op bestelling gemaakt.",
-      en: "Navy T-shirt with the Colosseum and the Vivace wordmark in gold on the back. Made to order.",
+      nl: "Navy T-shirt met het Colosseum in goud op de rug.",
+      en: "Navy T-shirt with the Colosseum in gold on the back.",
     },
     price_cents: 3495, // inclusief btw, aan te passen na de samples
     art: "shirt", // tekening zolang er geen foto is
     image: "/merch/tshirt-front.webp",
-    images: ["/merch/tshirt-front.webp", "/merch/tshirt-back.webp"],
+    images: ["/merch/tshirt-back.webp", "/merch/tshirt-front.webp"],
     sizes: ["S", "M", "L", "XL", "2XL"],
     // Maten van de fabrikant (Bella + Canvas 3001, via Printful). Marge tot ongeveer 5 cm.
     size_chart: {
@@ -56,13 +56,13 @@ export const PRODUCTS = [
     enabled: true,
     name: { nl: "Vivace longsleeve", en: "Vivace long sleeve" },
     description: {
-      nl: "Navy longsleeve met het Colosseum en het Vivace-woordmerk in goud op de rug, en een klein woordmerk op de borst. Op bestelling gemaakt.",
-      en: "Navy long sleeve with the Colosseum and the Vivace wordmark in gold on the back, and a small wordmark on the chest. Made to order.",
+      nl: "Navy longsleeve. Klein woordmerk op de borst, Colosseum in goud op de rug.",
+      en: "Navy long sleeve. Small wordmark on the chest, Colosseum in gold on the back.",
     },
     price_cents: 4295, // inclusief btw (Printful-kosten €22,05 tot €23,35)
     art: "shirt",
     image: "/merch/longsleeve-front.webp",
-    images: ["/merch/longsleeve-front.webp", "/merch/longsleeve-back.webp"],
+    images: ["/merch/longsleeve-back.webp", "/merch/longsleeve-front.webp"],
     sizes: ["S", "M", "L", "XL", "2XL"],
     // Maten van de fabrikant (Bella + Canvas 3501, via Printful). Marge tot ongeveer 5 cm.
     size_chart: {
@@ -88,8 +88,8 @@ export const PRODUCTS = [
     enabled: true,
     name: { nl: "Vivace pet", en: "Vivace cap" },
     description: {
-      nl: "Geborduurde pet met het Vivace-woordmerk in goud op navy. Eén maat, verstelbaar.",
-      en: "Embroidered cap with the Vivace wordmark in gold on navy. One size, adjustable.",
+      nl: "Geborduurd woordmerk in goud op navy. Eén maat, verstelbaar.",
+      en: "Embroidered wordmark in gold on navy. One size, adjustable.",
     },
     price_cents: 3495,
     art: "cap",
@@ -109,13 +109,13 @@ export const PRODUCTS = [
     enabled: true,
     name: { nl: "Vivace hoodie", en: "Vivace hoodie" },
     description: {
-      nl: "Premium hoodie in navy met een klein Vivace-woordmerk op de borst en het Colosseum met het Vivace-woordmerk en de slogan in goud op de rug. Op bestelling gemaakt.",
-      en: "Premium hoodie in navy with a small Vivace wordmark on the chest and the Colosseum with the Vivace wordmark and slogan in gold on the back. Made to order.",
+      nl: "Zwaardere hoodie in navy. Klein woordmerk op de borst, Colosseum in goud op de rug.",
+      en: "Heavier navy hoodie. Small wordmark on the chest, Colosseum in gold on the back.",
     },
     price_cents: 4995, // inclusief btw (voorstel: één prijs voor alle maten)
     art: "shirt",
     image: "/merch/hoodie-front.webp",
-    images: ["/merch/hoodie-front.webp", "/merch/hoodie-back.webp"],
+    images: ["/merch/hoodie-back.webp", "/merch/hoodie-front.webp"],
     sizes: ["S", "M", "L", "XL", "2XL"],
     // Maten van de fabrikant (Cotton Heritage M2580, via Printful, omgerekend van inches). Marge tot ongeveer 5 cm.
     size_chart: {
@@ -141,13 +141,13 @@ export const PRODUCTS = [
     enabled: true,
     name: { nl: "Vivace sportshirt", en: "Vivace sports shirt" },
     description: {
-      nl: "Sportief shirt in navy met raglanmouwen, een klein Vivace-woordmerk op de borst en het Colosseum met het Vivace-woordmerk en de slogan in goud op de rug. Op bestelling gemaakt.",
-      en: "Sporty navy shirt with raglan sleeves, a small Vivace wordmark on the chest and the Colosseum with the Vivace wordmark and slogan in gold on the back. Made to order.",
+      nl: "Sportshirt met raglanmouwen. Klein woordmerk voor, Colosseum in goud op de rug.",
+      en: "Sports shirt with raglan sleeves. Small wordmark in front, Colosseum in gold on the back.",
     },
     price_cents: 3450, // inclusief btw (voorstel: één prijs voor alle maten)
     art: "shirt",
     image: "/merch/sportshirt-front.webp",
-    images: ["/merch/sportshirt-front.webp", "/merch/sportshirt-back.webp"],
+    images: ["/merch/sportshirt-back.webp", "/merch/sportshirt-front.webp"],
     sizes: ["S", "M", "L", "XL", "2XL"],
     // Maten van de fabrikant (SOL'S 11939, via Printful, omgerekend van inches). Marge tot ongeveer 5 cm.
     size_chart: {
@@ -173,8 +173,8 @@ export const PRODUCTS = [
     enabled: true,
     name: { nl: "Vivace beanie", en: "Vivace beanie" },
     description: {
-      nl: "Geborduurde, ribgebreide beanie in navy met het Vivace-woordmerk in goud op de omslag. Eén maat. Op bestelling gemaakt.",
-      en: "Embroidered rib knit beanie in navy with the Vivace wordmark in gold on the cuff. One size. Made to order.",
+      nl: "Ribgebreide beanie met geborduurd woordmerk in goud. Eén maat.",
+      en: "Rib knit beanie with an embroidered gold wordmark. One size.",
     },
     price_cents: 2250, // inclusief btw
     art: "cap",

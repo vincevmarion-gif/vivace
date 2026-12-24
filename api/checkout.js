@@ -24,7 +24,7 @@ export default async function handler(req, res) {
           product_data: {
             name: `${p.name.nl}${p.sizes.length > 1 ? ` (${it.size})` : ""}`,
             description: p.description.nl,
-            ...(p.image ? { images: [`${SITE_URL}${p.image}`] } : {}),
+            images: [`${SITE_URL}/merch/checkout/${p.id}.jpg`],
           },
         },
       });
