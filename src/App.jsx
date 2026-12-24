@@ -237,8 +237,8 @@ const PRODUCTS = {
     kcal: "218 kcal / 100ml · 75 kcal per shot (35ml)",
     onlineSellable: false,
     description:
-      "Echte Italiaanse limoncello, gemaakt door een ambachtelijke distilleerderij hier in Nederland. Citrus, romig en ijskoud het lekkerst.",
-    backLabel: '"Wij maken het. Jij drinkt het. Samen geven we door."',
+      "Italiaans recept, ambachtelijk gemaakt in Rotterdam. Met (biologische) Sorrento-citroenschillen van de Amalfikust: fris, vol van smaak en op zijn lekkerst ijskoud. Puur na het eten, of als basis voor je spritz.",
+    backLabel: "Met elke fles gaat €1 naar Stichting Ambulance Wens.",
   },
   spritz: {
     id: "spritz",
@@ -251,22 +251,22 @@ const PRODUCTS = {
     onlineSellable: false,
     comingSoon: true,
     description:
-      "Limoncello ontmoet bruisend water. Direct klaar om te drinken, recht uit het blikje. Fris, helder en onmiskenbaar Italiaans.",
-    backLabel: '"Nu opentrekken."',
+      "Onze limoncello met bruisend water, kant-en-klaar in blik. Fris, licht en citrusrijk, met een Italiaans recept als basis. Goed gekoeld zo uit het blikje, of over ijs met een schijfje citroen.",
+    backLabel: "Binnenkort opentrekken.",
   },
 };
 
 const PRODUCT_EN = {
   limoncello: {
     type: "Our Signature Bottle",
-    description: "Authentic Italian limoncello, made by a craft distillery here in the Netherlands. Citrus, creamy and best ice cold.",
-    backLabel: '"We make it. You drink it. Together we give back."',
+    description: "Italian recipe, handcrafted in Rotterdam. Made with (organic) Sorrento lemon zest from the Amalfi Coast: fresh, full of flavour and best ice cold. Neat after dinner, or as the base for your spritz.",
+    backLabel: "For every bottle, €1 goes to Stichting Ambulance Wens.",
     kcal: "218 kcal / 100ml · 75 kcal per shot (35ml)",
   },
   spritz: {
     type: "In development",
-    description: "Limoncello meets sparkling water. Ready to drink, straight from the can. Fresh, clear and unmistakably Italian.",
-    backLabel: '"Open now."',
+    description: "Our limoncello with sparkling water, ready to drink from a can. Fresh, light and citrusy, based on an Italian recipe. Well chilled straight from the can, or over ice with a slice of lemon.",
+    backLabel: "Ready to open soon.",
     kcal: "91 kcal per can (250ml)",
   },
 };
@@ -292,6 +292,7 @@ const IMPACT_PARTNER = {
 const STOCKISTS = [
   {
     name: "PLUS Rick Hoogendoorn",
+    first: true,
     type: "Supermarkt",
     address: "Waalstraat 2a",
     postcode: "3171 AH",
@@ -366,43 +367,28 @@ function StoresMap({ stockists }) {
   const markersRef = React.useRef([]);
   const [geo, setGeo] = useState({});
 
-  // Verkooppunten zonder lat/lng worden eenmalig op adres opgezocht (OpenStreetMap)
-  // en onthouden voor de rest van het bezoek. Vul lat/lng in STOCKISTS in voor exacte pins.
+  // Verkooppunten zonder lat/lng worden tegelijk op adres opgezocht bij PDOK (Kadaster)
+  // en in de browser onthouden. Vul lat/lng in STOCKISTS in om opzoeken over te slaan.
   useEffect(() => {
     let off = false;
     stockists
       .filter((s) => typeof s.lat !== "number" || typeof s.lng !== "number")
-      .forEach(async (s, i) => {
-        const key = "vv-geo-" + s.name;
+      .forEach(async (s) => {
+        const key = "vv-geo2-" + s.name;
         try {
-          const c = sessionStorage.getItem(key);
+          const c = localStorage.getItem(key);
           if (c) { setGeo((g) => ({ ...g, [s.name]: JSON.parse(c) })); return; }
         } catch { /* geen opslag */ }
-        await new Promise((r) => setTimeout(r, 1100 * i));
-        // Meerdere pogingen: eerst het volledige adres, dan zonder huisnummertoevoeging
-        // (5B wordt 5), dan alleen straat en stad. Zo vinden we ook adressen waar
-        // OpenStreetMap de toevoeging of postcode niet kent.
-        const base = (s.address || "").replace(/\s+/g, " ").trim();
-        const noSuffix = base.replace(/(\d+)\s*[A-Za-z]?$/, "$1");
-        const street = base.replace(/\s*\d.*$/, "");
-        const attempts = [
-          `${base} ${s.postcode} ${s.city}, Nederland`,
-          `${noSuffix} ${s.city}, Nederland`,
-          `${street} ${s.city}, Nederland`,
-        ].map((t) => t.replace(/\s+/g, " "));
-        for (let a = 0; a < attempts.length && !off; a++) {
-          try {
-            if (a > 0) await new Promise((r) => setTimeout(r, 1100));
-            const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(attempts[a])}`);
-            const d = await res.json();
-            if (d && d[0]) {
-              const c = { lat: parseFloat(d[0].lat), lng: parseFloat(d[0].lon) };
-              try { sessionStorage.setItem(key, JSON.stringify(c)); } catch { /* geen opslag */ }
-              setGeo((g) => ({ ...g, [s.name]: c }));
-              break;
-            }
-          } catch { /* volgende poging */ }
-        }
+        try {
+          const q = encodeURIComponent(`${s.address} ${s.postcode} ${s.city}`);
+          const res = await fetch(`https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?q=${q}&fq=type:adres&rows=1`);
+          const d = await res.json();
+          const m = /POINT\(([\d.]+) ([\d.]+)\)/.exec(d?.response?.docs?.[0]?.centroide_ll || "");
+          if (!m || off) return;
+          const c = { lat: parseFloat(m[2]), lng: parseFloat(m[1]) };
+          try { localStorage.setItem(key, JSON.stringify(c)); } catch { /* geen opslag */ }
+          setGeo((g) => ({ ...g, [s.name]: c }));
+        } catch { /* zonder pin als opzoeken mislukt */ }
       });
     return () => { off = true; };
   }, [stockists]);
@@ -437,12 +423,19 @@ function StoresMap({ stockists }) {
       iconAnchor: [15, 40],
       popupAnchor: [0, -36],
     });
+    const firstIcon = window.L.divIcon({
+      className: "",
+      html: '<svg width="44" height="58" viewBox="0 0 30 40" style="filter:drop-shadow(0 0 8px rgba(212,175,55,.9))"><path d="M15 1C7 1 1 7.2 1 15c0 10.5 14 24 14 24s14-13.5 14-24C29 7.2 23 1 15 1z" fill="#D4AF37" stroke="#fff" stroke-width="1.5"/><path d="M15 6l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z" fill="#0a1628"/></svg>',
+      iconSize: [44, 58],
+      iconAnchor: [22, 58],
+      popupAnchor: [0, -52],
+    });
     const valid = placed.filter((s) => typeof s.lat === "number" && typeof s.lng === "number");
     valid.forEach((s) => {
-      const marker = window.L.marker([s.lat, s.lng], { icon: s.gift ? giftIcon : goldIcon })
+      const marker = window.L.marker([s.lat, s.lng], { icon: s.gift ? giftIcon : s.first ? firstIcon : goldIcon, zIndexOffset: s.first ? 1000 : 0 })
         .addTo(mapInstance.current)
         .bindPopup(
-          `<strong style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#D4AF37">${s.name}</strong><br/><span style="opacity:.7">${s.type}</span><br/>${s.address}${s.postcode ? ", " + s.postcode : ""} ${s.city}<br/><a href="${mapsLinkUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Route</a>`
+          `<strong style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#D4AF37">${s.name}</strong><br/>${s.first ? '<strong style="color:#D4AF37">★ Ons eerste verkooppunt</strong><br/>' : ""}<span style="opacity:.7">${s.type}</span><br/>${s.address}${s.postcode ? ", " + s.postcode : ""} ${s.city}<br/><a href="${mapsLinkUrl(s)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase">Route</a>`
         )
       markersRef.current.push(marker);
     });
@@ -939,7 +932,7 @@ function Reveal({ children, delay = 0 }) {
 const USPS = [
   {
     icon: Leaf,
-    title: "Biologische Sorrento citroenen",
+    title: "(Biologische) Sorrento citroenen",
     subtitle: "IGP-kwaliteit",
   },
   {
@@ -965,7 +958,7 @@ const USPS = [
 ];
 
 const USPS_EN = [
-  ["Organic Sorrento lemons", "IGP quality"],
+  ["(Organic) Sorrento lemons", "IGP quality"],
   ["Handcrafted", "Small batches"],
   ["Produced in the Van Nelle Factory", "Rotterdam"],
   ["€1 per bottle", "To Stichting Ambulance Wens"],
@@ -1196,7 +1189,7 @@ function ProductsPage({ cart }) {
       {Object.values(PRODUCTS).map((p, i) => (
         <section key={p.id} className="grid md:grid-cols-2">
           <div className={`relative h-[65svh] md:h-auto md:min-h-[85svh] ${i % 2 ? "md:order-2" : ""}`}>
-            <img decoding="async" src={p.id === "limoncello" ? "/images/vivace-bottle-hero-v2.jpg" : "/images/vivace-can-hero.jpg"} alt={p.id === "limoncello" ? "Vivace Limoncello fles, 500ml, ambachtelijk geproduceerd van biologische Sorrento-citroenen" : "Vivace Limoncello Spritz blikje, kant-en-klare aperitief op basis van limoncello"} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            <img decoding="async" src={p.id === "limoncello" ? "/images/vivace-bottle-hero-v2.jpg" : "/images/vivace-can-hero.jpg"} alt={p.id === "limoncello" ? "Vivace Limoncello fles, 500ml, ambachtelijk geproduceerd van (biologische) Sorrento-citroenschillen" : "Vivace Limoncello Spritz blikje, kant-en-klare aperitief op basis van limoncello"} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
           </div>
           <div className="bg-[#102338] flex flex-col justify-center px-6 md:px-16 py-16">
             <p className="text-xs tracking-[0.25em] uppercase text-[#D4AF37] mb-2">{L(p.type, PRODUCT_EN[p.id].type)}</p>
@@ -1214,16 +1207,24 @@ function ProductsPage({ cart }) {
                   <button onClick={() => cart.add(p.id)} className={`${btn} bg-[#D4AF37] text-black hover:bg-[#E0C158]`}>Voeg toe</button>
                 </div>
               ) : (
-                <Link to="/verkooppunten" className={`${btn} border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black`}>{L("Vind in winkel", "Find in store")} <ChevronRight size={14} /></Link>
+                <Link to="/verkooppunten" className={`${btn} border border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black`}>{L("Vind een verkooppunt", "Find a stockist")} <ChevronRight size={14} /></Link>
               )}
             </div>
-            {p.comingSoon && <p className="text-white/50 text-xs max-w-xs mt-6">{L("Vivace Spritz is in ontwikkeling. Binnenkort beschikbaar.", "Vivace Spritz is in development. Available soon.")}</p>}
+            <Link to={p.comingSoon ? "/blog/spritz-klassiek" : "/blog"} className="self-start mt-6 text-[#D4AF37] text-xs uppercase tracking-[0.2em] border-b border-[#D4AF37]/40 pb-1">{p.comingSoon ? L("Maak nu al zelf een spritz", "Make your own spritz now") : L("Bekijk de recepten", "View the recipes")}</Link>
             {!p.onlineSellable && !p.comingSoon && (
-              <p className="text-white/50 text-xs max-w-sm mt-6">{L("Sterke drank (30% VOL) mag in Nederland alleen online verkocht worden door een erkende slijterij. Vivace Limoncello is daarom te koop bij onze partners.", "In the Netherlands, spirits (30% ABV) may only be sold online by a licensed liquor store. Vivace Limoncello is therefore sold through our partners.")}</p>
+              <p className="text-white/50 text-xs max-w-sm mt-6">{L("Vivace koop je bij onze verkooppunten. Sterke drank mag online alleen via een erkende slijterij worden verkocht.", "Vivace is sold at our stockists. Spirits may only be sold online through a licensed liquor store.")}</p>
             )}
           </div>
         </section>
       ))}
+      <section className="px-6 md:px-14 py-24 text-center border-t border-[#D4AF37]/25">
+        <Reveal>
+          <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Voor bedrijven", "For businesses")}</p>
+          <h2 className="font-serif text-4xl md:text-5xl mb-5" style={serif}>{L("Vivace als relatiegeschenk", "Vivace as a business gift")}</h2>
+          <p className="text-white/60 max-w-lg mx-auto mb-8">{L("Grotere aantallen voor kerstpakketten, je team of je relaties? Vertel ons hoeveel flessen en wanneer, dan sturen we je een voorstel op maat.", "Larger quantities for Christmas hampers, your team or business relations? Tell us how many bottles and when, and we will send you a tailored proposal.")}</p>
+          <Link to="/contact?onderwerp=relatiegeschenk" className={`${btn} bg-[#D4AF37] text-black hover:bg-[#E0C158]`}>{L("Vraag een voorstel aan", "Request a proposal")} <ChevronRight size={14} /></Link>
+        </Reveal>
+      </section>
     </div>
   );
 }
@@ -1265,7 +1266,7 @@ function StoresPage() {
           </Reveal>
         ) : (
           <>
-            <Reveal delay={50}><div className="mb-8"><p className="text-white/60 text-[15px] mb-3">{L("Klik op een pin voor meer informatie over het verkooppunt.", "Click a pin for more information about the stockist.")}</p><StoresMap stockists={[...realStockists, GIFT_PARTNER]} /><p className="text-white/50 text-[13px] mt-3">{L("Goud: verkooppunt. Navy met cadeautje: relatiegeschenk, hier is Vivace niet te koop.", "Gold: stockist. Navy with gift: business gift partner, Vivace is not sold there.")}</p></div></Reveal>
+            <Reveal delay={50}><div className="mb-8"><p className="text-white/60 text-[15px] mb-3">{L("Klik op een pin voor meer informatie over het verkooppunt.", "Click a pin for more information about the stockist.")}</p><StoresMap stockists={[...realStockists, GIFT_PARTNER]} /><p className="text-white/50 text-[13px] mt-3">{L("Ster: ons eerste verkooppunt. Goud: verkooppunt. Navy met cadeautje: relatiegeschenk, hier is Vivace niet te koop.", "Star: our very first stockist. Gold: stockist. Navy with gift: business gift partner, Vivace is not sold there.")}</p></div></Reveal>
             <div className="grid md:grid-cols-2 gap-6">
               {realStockists.map((s, i) => (
                 <Reveal key={s.name} delay={i * 100}>
@@ -1274,6 +1275,7 @@ function StoresPage() {
                       <img src={photos[s.name] || "/images/vivace-bottle-hero-v2.jpg"} alt={`Vivace Limoncello bij ${s.name} in ${s.city}`} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: "50% 30%" }} />
                     </div>
                     <div className="p-6 flex flex-col flex-1">
+                      {s.first && <p className="self-start bg-[#D4AF37] text-[#0a1628] text-xs font-semibold uppercase tracking-[0.14em] px-3 py-1 mb-4">★ {L("Ons eerste verkooppunt", "Our first stockist")}</p>}
                       <p className="text-xs tracking-[0.25em] uppercase text-[#D4AF37] mb-2">{s.type}</p>
                       <h2 className="font-serif text-3xl text-[#D4AF37] mb-3" style={serif}>{s.name}</h2>
                       <p className="text-white/60 text-[15px] leading-relaxed mb-6">
@@ -1297,7 +1299,7 @@ function StoresPage() {
               <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Vivace als relatiegeschenk", "Vivace as a business gift")}</p>
               <h2 className="font-serif text-3xl md:text-5xl leading-tight mb-5" style={serif}>{L("In de kerstpakketten van ", "In the Christmas hampers of ")}<em className="text-[#D4AF37]">LICHTNL.</em></h2>
               <p className="text-white/60 mb-8 max-w-md">{L("Een bijzondere samenwerking: dit jaar is Vivace onderdeel van de kerstpakketten van LICHTNL. Ook Vivace als cadeau voor je team of relaties?", "A special partnership: this year Vivace is part of the LICHTNL Christmas hampers. Would you like Vivace as a gift for your team or business relations?")}</p>
-              <Link to="/contact" className="px-8 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#D4AF37] text-black hover:bg-[#E0C158] transition-colors inline-flex items-center gap-2 mb-6">{L("Stuur ons een bericht", "Send us a message")} <ChevronRight size={14} /></Link>
+              <Link to="/contact?onderwerp=relatiegeschenk" className="px-8 py-3 text-xs font-semibold uppercase tracking-[0.14em] bg-[#D4AF37] text-black hover:bg-[#E0C158] transition-colors inline-flex items-center gap-2 mb-6">{L("Stuur ons een bericht", "Send us a message")} <ChevronRight size={14} /></Link>
               <Link to="/blog/vivace-kerstpakketten-lichtnl" className="text-[#D4AF37] text-xs uppercase tracking-[0.2em] border-b border-[#D4AF37]/40 pb-1">{L("Lees het verhaal", "Read the story")}</Link>
             </div>
           </div>
@@ -1368,7 +1370,7 @@ function AboutPage() {
           <div className="grid md:grid-cols-2 gap-10 items-start">
             <div className="space-y-4 text-white/55 leading-relaxed text-base">
               <p>
-                {L("Vivace bestaat uit de schil van biologische Sorrento-citroenen van de Amalfikust, pure suiker, graanalcohol en water. Geen kunstmatige kleur- of smaakstoffen, geen omwegen, gewoon de citroenschil die het werk doet, zoals in het originele Italiaanse recept.", "Vivace is made from the zest of organic Sorrento lemons from the Amalfi Coast, pure sugar, grain alcohol and water. No artificial colourings or flavourings, no shortcuts, just the lemon zest doing the work, as in the original Italian recipe.")}
+                {L("Vivace bestaat uit (biologische) Sorrento-citroenschillen van de Amalfikust, kristalsuiker, graanalcohol en osmosewater. Geen kunstmatige kleur- of smaakstoffen, geen omwegen, gewoon de citroenschil die het werk doet, zoals in het originele Italiaanse recept.", "Vivace is made from (organic) Sorrento lemon zest from the Amalfi Coast, granulated sugar, grain alcohol and osmosis water. No artificial colourings or flavourings, no shortcuts, just the lemon zest doing the work, as in the original Italian recipe.")}
               </p>
               <p>
                 {L("Vivace wordt ambachtelijk geproduceerd door", "Vivace is crafted by")}{" "}
@@ -1382,7 +1384,7 @@ function AboutPage() {
             <div className="bg-[#0f1f33] border border-[#D4AF37]/25 p-8 space-y-5">
               <div>
                 <p className="text-xs uppercase tracking-wider text-[#D4AF37] mb-1">{L("Ingrediënten", "Ingredients")}</p>
-                <p className="text-white/70 text-[15px]">{L("Schil van (biologische) Sorrento-citroenen, suiker, graanalcohol en water.", "Zest of (organic) Sorrento lemons, sugar, grain alcohol and water")}</p>
+                <p className="text-white/70 text-[15px]">{L("(Biologische) Sorrento-citroenschillen van de Amalfikust, kristalsuiker, graanalcohol en osmosewater.", "(Organic) Sorrento lemon zest from the Amalfi Coast, granulated sugar, grain alcohol and osmosis water.")}</p>
               </div>
               <div>
                 <p className="text-xs uppercase tracking-wider text-[#D4AF37] mb-1">{L("Geproduceerd door", "Produced by")}</p>
@@ -1678,7 +1680,7 @@ function PressPage() {
             <p>
               {L("Vivace is een premium Italiaanse limoncello, ambachtelijk geproduceerd door", "Vivace is a premium Italian limoncello, handcrafted by")}{" "}
               <strong className="text-white/85">Stokerij Klopman</strong> {L("in de iconische", "in the iconic")}{" "}
-              <strong className="text-white/85">{L("Van Nelle Fabriek", "Van Nelle Factory")}</strong> {L("in Rotterdam. Gemaakt van de schil van biologische Sorrento-citroenen, suiker en graanalcohol, zonder kunstmatige kleur- of smaakstoffen.", "in Rotterdam. Made from the zest of organic Sorrento lemons, sugar and grain alcohol, without artificial colourings or flavourings.")}
+              <strong className="text-white/85">{L("Van Nelle Fabriek", "Van Nelle Factory")}</strong> {L("in Rotterdam. Gemaakt van (biologische) Sorrento-citroenschillen van de Amalfikust, kristalsuiker, graanalcohol en osmosewater, zonder kunstmatige kleur- of smaakstoffen.", "in Rotterdam. Made from the zest of organic Sorrento lemons, sugar and grain alcohol, without artificial colourings or flavourings.")}
             </p>
             <p>
               {L("Voor elke fles gaat", "For every bottle,")} <strong className="text-white/85">{L("€1 naar Stichting Ambulance Wens", "€1 goes to Stichting Ambulance Wens")}</strong>{L(", die de laatste wens van terminale, bedlegerige patiënten vervult met kosteloos ambulancevervoer. Een vast bedrag per fles, transparant en onafhankelijk van de verkoopprijs.", ", which fulfils the last wish of terminally ill, bedridden patients with free ambulance transport. A fixed amount per bottle, transparent and independent of the retail price.")}
@@ -1708,7 +1710,7 @@ function PressPage() {
           <div className="grid gap-y-4">
             {[
               ["Product", "Vivace Limoncello, 500ml, 30% ALC/VOL"],
-              [L("Ingrediënten", "Ingredients"), L("Biologische Sorrento-citroenen, suiker, graanalcohol en water", "Organic Sorrento lemons, sugar, grain alcohol and water")],
+              [L("Ingrediënten", "Ingredients"), L("(Biologische) Sorrento-citroenschillen van de Amalfikust, kristalsuiker, graanalcohol en osmosewater", "(Organic) Sorrento lemon zest from the Amalfi Coast, granulated sugar, grain alcohol and osmosis water")],
               [L("Geproduceerd door", "Produced by"), L("Stokerij Klopman, Van Nelle Fabriek, Rotterdam", "Stokerij Klopman, Van Nelle Factory, Rotterdam")],
               [L("Bedrijf", "Company"), L("VVM Trading, KVK 86618806", "VVM Trading, KVK 86618806")],
               [L("Impactmodel", "Impact model"), L("€1 per fles naar Stichting Ambulance Wens", "€1 per bottle to Stichting Ambulance Wens")],
@@ -1993,6 +1995,7 @@ function HorecaPage() {
 
 function ContactPage() {
   const L = useL();
+  const gift = new URLSearchParams(useLocation().search).get("onderwerp") === "relatiegeschenk";
   useSEO({
     title: "Contact | Vivace Limoncello",
     description:
@@ -2086,6 +2089,14 @@ function ContactPage() {
               required
               className="w-full bg-[#102338] border border-[#D4AF37]/25 px-4 py-3 text-[15px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF37]/50"
             />
+            {gift && (
+              <>
+                <input type="hidden" name="_subject" value="Aanvraag relatiegeschenken — Vivace" />
+                {[["bedrijf", "text", L("Bedrijfsnaam", "Company name")], ["aantal_flessen", "number", L("Aantal flessen", "Number of bottles")], ["gewenste_datum", "text", L("Gewenste leverdatum", "Preferred delivery date")]].map(([n, t, ph]) => (
+                  <input key={n} name={n} type={t} min={t === "number" ? 1 : undefined} placeholder={ph} required={n !== "gewenste_datum"} className="w-full bg-[#102338] border border-[#D4AF37]/25 px-4 py-3 text-[15px] text-white placeholder-white/30 focus:outline-none focus:border-[#D4AF37]/50" />
+                ))}
+              </>
+            )}
             <textarea
               name="bericht"
               placeholder={L("Je bericht", "Your message")}
@@ -2159,7 +2170,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: "Welke ingrediënten zitten er in?",
-        a: "Vivace bevat drie ingrediënten: de schil van biologische Sorrento-citroenen van de Amalfikust, pure suiker en graanalcohol. Geen kunstmatige kleur- of smaakstoffen. Voor de volledige, actuele ingrediëntenlijst en allergeneninformatie verwijzen we naar het etiket op de fles.",
+        a: "Vivace bevat vier ingrediënten: (biologische) Sorrento-citroenschillen van de Amalfikust, kristalsuiker, graanalcohol en osmosewater. Geen kunstmatige kleur- of smaakstoffen. Voor de volledige, actuele ingrediëntenlijst en allergeneninformatie verwijzen we naar het etiket op de fles.",
       },
       {
         q: "Waar wordt Vivace geproduceerd?",
@@ -2225,7 +2236,7 @@ const FAQ_EN = [
     items: [
       { q: "What exactly is Vivace Limoncello?", a: "Vivace is a 30% ABV limoncello made to an authentic Italian recipe. It is crafted by Stokerij Klopman in Rotterdam, with flavours that do justice to the Italian tradition." },
       { q: "Is Vivace made in Italy?", a: "The recipe is Italian, but Vivace is produced in the Netherlands, at Stokerij Klopman in Rotterdam. That is why the label says 'Prelibatezza Italiana' (Italian delicacy), rather than claiming the product itself comes from Italy." },
-      { q: "What ingredients does it contain?", a: "Vivace contains three ingredients: the zest of organic Sorrento lemons from the Amalfi Coast, pure sugar and grain alcohol. No artificial colourings or flavourings. For the full, current ingredient list and allergen information, please see the label on the bottle." },
+      { q: "What ingredients does it contain?", a: "Vivace contains four ingredients: (organic) Sorrento lemon zest from the Amalfi Coast, granulated sugar, grain alcohol and osmosis water. No artificial colourings or flavourings. For the full, current ingredient list and allergen information, please see the label on the bottle." },
       { q: "Where is Vivace produced?", a: "At Stokerij Klopman, Van Nelleweg 1, Kelder 3, 3044 BC Rotterdam. A craft distillery that handles the entire production process, from lemon zest to filled bottle. Vivace itself is operated by VVM Trading." },
       { q: "What is the best way to drink Vivace?", a: "Traditionally well chilled as a digestif, straight from the freezer. Vivace is also great as the base for a spritz: limoncello with prosecco and sparkling water over ice." },
       { q: "How many calories does Vivace have?", a: "218 kcal per 100ml, which is about 75 kcal per 35ml shot." },
@@ -3035,10 +3046,10 @@ const BLOG_POSTS = [
     title: "Het etiket: luxe tot in de laatste letter",
     date: "2026-07-27",
     image: "/images/vivace-instagram-etiket-reveal.png",
-    excerpt: "Van biologische Sorrento-citroenen tot het kleinste lettertje, een kijkje achter het label.",
+    excerpt: "Van (biologische) Sorrento-citroenen tot het kleinste lettertje, een kijkje achter het label.",
     body: [
       "Luxe, tot in de laatste letter.",
-      "Van biologische Sorrento-citroenen tot het kleinste lettertje, alles even verzorgd. Scan de QR-code voor het volledige verhaal.",
+      "Van (biologische) Sorrento-citroenen tot het kleinste lettertje, alles even verzorgd. Scan de QR-code voor het volledige verhaal.",
       "Binnenkort verkrijgbaar. 🍋",
     ],
   },
@@ -4328,7 +4339,9 @@ function MerchPage() {
     }
   }
 
-  const products = data?.products || [];
+  const order = ["hoodie", "tshirt", "longsleeve", "sportshirt", "pet", "beanie"];
+  const rank = (p) => (order.indexOf(p.id) + 1 || 99);
+  const products = [...(data?.products || [])].sort((a, b) => rank(a) - rank(b));
   const live = products.length > 0;
   const lines = basket
     .map((x) => ({ ...x, p: products.find((p) => p.id === x.id) }))
@@ -4400,7 +4413,7 @@ function MerchPage() {
       <Reveal>
         <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Merch", "Merch")}</p>
         <h1 className="font-serif italic text-5xl md:text-7xl leading-[1.02] mb-6" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-          {L("Vivace, om te dragen.", "Vivace, to wear.")}
+          {L("Drink anders. Draag het anders.", "Drink different. Wear it differently.")}
         </h1>
         <p className="text-white/50 max-w-lg mb-14">
           {L(
@@ -4534,6 +4547,17 @@ function MerchPage() {
             </p>
           </div>
         </Reveal>
+      )}
+
+      {lines.length > 0 && (
+        <button
+          type="button"
+          onClick={() => document.getElementById("merch-basket")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+          className="fixed right-4 z-40 bg-[#D4AF37] text-[#0a1628] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] shadow-lg shadow-black/50 inline-flex items-center gap-2"
+          style={{ bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))" }}
+        >
+          <ShoppingBag size={16} /> {L("Mandje", "Basket")} ({lines.reduce((t, l) => t + l.qty, 0)})
+        </button>
       )}
 
       {chart && <SizeChartModal product={chart} lang={lang} onClose={() => setChart(null)} />}
