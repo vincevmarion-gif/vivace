@@ -1332,7 +1332,7 @@ function StoresPage() {
 // Voeg alleen mensen toe die akkoord zijn en minimaal 25 jaar zijn en lijken (Reclamecode, art. social media).
 // Voorbeeld: { name: "", city: "", photo: "/images/ambassadeur-naam.jpg", quote: "", serve: "", instagram: "https://instagram.com/..." }
 const AMBASSADORS = [
-  { name: "Vince van Marion", role: "Founder", photo: "/images/founder-vince.jpg" },
+  { name: "Vince van Marion", role: "Founder", photo: "/images/founder-vince.jpg", instagram: "https://www.instagram.com/vincevanmarion/", quote: "Pluk de dag, geniet van het leven. Dat is wat ik met Vivace wil meegeven.", serve: "Puur uiteraard, zoals het hoort.", serveLink: "/blog/vivace-puur" },
   { name: "Rick Bakker", photo: "/images/ambassadeur-rick.jpg", instagram: "https://www.instagram.com/rick_bakker02/" },
   { name: "Roan de Jong", photo: "/images/ambassadeur-roan.jpg", instagram: "https://www.instagram.com/roandejong_/" },
   { name: "Dylan de Jongste", photo: "/images/ambassadeur-dylan.jpg", instagram: "https://www.instagram.com/dylandejongste_/", quote: "Ik leef mijn leven alsof het de laatste dag is, en drink Vivace omdat elke slok een lach is!", serve: "Vivace Mule, die is echt lekker fris.", serveLink: "/blog/vivace-mule" },
