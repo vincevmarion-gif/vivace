@@ -1334,7 +1334,7 @@ function StoresPage() {
 const AMBASSADORS = [
   { name: "Vince van Marion", role: "Founder", photo: "/images/founder-vince.jpg", instagram: "https://www.instagram.com/vincevanmarion/", quote: "Pluk de dag, geniet van het leven. Dat is wat ik met Vivace wil meegeven.", serve: "Puur uiteraard, zoals het hoort.", serveLink: "/blog/vivace-puur" },
   { name: "Rick Bakker", photo: "/images/ambassadeur-rick.jpg", instagram: "https://www.instagram.com/rick_bakker02/" },
-  { name: "Roan de Jong", photo: "/images/ambassadeur-roan.jpg", instagram: "https://www.instagram.com/roandejong_/" },
+  { name: "Roan de Jong", photo: "/images/ambassadeur-roan.jpg", instagram: "https://www.instagram.com/roandejong_/", quote: "Voel je levendig en voel je fris. Geen Vivace in je leven is een groot gemis.", serve: "Puur en ijskoud. Dan komt Vivace het best tot zijn recht.", serveLink: "/blog/vivace-puur" },
   { name: "Dylan de Jongste", photo: "/images/ambassadeur-dylan.jpg", instagram: "https://www.instagram.com/dylandejongste_/", quote: "Ik leef mijn leven alsof het de laatste dag is, en drink Vivace omdat elke slok een lach is!", serve: "Vivace Mule, die is echt lekker fris.", serveLink: "/blog/vivace-mule" },
 ];
 
