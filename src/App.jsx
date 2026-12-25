@@ -991,14 +991,14 @@ function USPStrip() {
   );
 }
 
-function PageBanner({ imgs, pos = "50% 50%", tall = false }) {
+function PageBanner({ imgs, pos = "50% 50%", tall = false, wholeOnMobile = false }) {
   return (
     <section
-      className={`relative overflow-hidden grid grid-cols-1 md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))] ${tall ? "h-[62svh] min-h-[380px]" : "h-[42svh] min-h-[280px]"}`}
+      className={`relative overflow-hidden grid grid-cols-1 md:[grid-template-columns:repeat(var(--n),minmax(0,1fr))] ${wholeOnMobile ? "pt-20 md:pt-0 md:h-[80svh] md:min-h-[520px]" : tall ? "h-[62svh] min-h-[380px]" : "h-[42svh] min-h-[280px]"}`}
       style={{ "--n": imgs.length }}
     >
       {imgs.map((src, i) => (
-        <img key={src} src={src} alt="" decoding="async" className={`w-full h-full object-cover ${i > 0 ? "hidden md:block" : ""}`} style={{ objectPosition: pos }} />
+        <img key={src} src={src} alt="" decoding="async" className={`w-full h-full object-cover ${wholeOnMobile ? "aspect-[3/2] md:aspect-auto" : ""} ${i > 0 ? "hidden md:block" : ""}`} style={{ objectPosition: pos }} />
       ))}
       <div className="absolute inset-0 pointer-events-none" style={{ background: tall ? "linear-gradient(to top,#0a1628 0%,rgba(10,22,40,0) 22%)" : "linear-gradient(to top,#0a1628,rgba(10,22,40,0.3))" }} />
     </section>
@@ -1332,10 +1332,52 @@ function StoresPage() {
 // Voeg alleen mensen toe die akkoord zijn en minimaal 25 jaar zijn en lijken (Reclamecode, art. social media).
 // Voorbeeld: { name: "", city: "", photo: "/images/ambassadeur-naam.jpg", quote: "", serve: "", instagram: "https://instagram.com/..." }
 const AMBASSADORS = [
-  { name: "Rick Bakker", photo: "/images/ambassadeur-rick.jpg" },
-  { name: "Roan de Jong", photo: "/images/ambassadeur-roan.jpg" },
-  { name: "Dylan de Jongste", photo: "/images/ambassadeur-dylan.jpg" },
+  { name: "Vince van Marion", role: "Founder", photo: "/images/founder-vince.jpg" },
+  { name: "Rick Bakker", photo: "/images/ambassadeur-rick.jpg", instagram: "https://www.instagram.com/rick_bakker02/" },
+  { name: "Roan de Jong", photo: "/images/ambassadeur-roan.jpg", instagram: "https://www.instagram.com/roandejong_/" },
+  { name: "Dylan de Jongste", photo: "/images/ambassadeur-dylan.jpg", instagram: "https://www.instagram.com/dylandejongste_/", quote: "Ik leef mijn leven alsof het de laatste dag is, en drink Vivace omdat elke slok een lach is!", serve: "Vivace Mule, die is echt lekker fris.", serveLink: "/blog/vivace-mule" },
 ];
+
+function AmbassadorCard({ a }) {
+  const L = useL();
+  const [flipped, setFlipped] = useState(false);
+  const flippable = Boolean(a.instagram || a.quote);
+  const serif = { fontFamily: "'Cormorant Garamond', serif" };
+  const face = { gridArea: "1 / 1", backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" };
+  const handle = a.instagram && "@" + a.instagram.split("/").filter(Boolean).pop();
+  return (
+    <div className={`h-full ${flippable ? "cursor-pointer" : ""}`} style={{ perspective: "1200px" }} onClick={() => flippable && setFlipped((f) => !f)}>
+      <div className="grid h-full" style={{ transformStyle: "preserve-3d", transition: "transform .8s ease", transform: flipped ? "rotateY(180deg)" : "none" }}>
+        <div className="flex flex-col bg-[#102338] border border-[#D4AF37]/25" style={face}>
+          <img src={a.photo} alt={a.name} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
+          <div className="p-6 flex-1">
+            <p className="text-xs tracking-[0.25em] uppercase text-[#D4AF37] mb-2">{a.role || L("Ambassadeur", "Ambassador")}</p>
+            <p className="text-3xl text-[#D4AF37]" style={serif}>{a.name}</p>
+            {flippable && <button type="button" tabIndex={flipped ? -1 : 0} className="mt-3 text-white/50 text-xs uppercase tracking-[0.2em]">{L("Draai om", "Flip")} ↻</button>}
+          </div>
+        </div>
+        {flippable && (
+          <div className="flex flex-col justify-center items-center text-center gap-5 p-6 bg-[#102338] border border-[#D4AF37]" style={{ ...face, transform: "rotateY(180deg)", visibility: flipped ? "visible" : "hidden", transition: "visibility .4s" }}>
+            <p className="text-3xl text-[#D4AF37]" style={serif}>{a.name}</p>
+            {a.quote && <p className="italic text-xl text-white/85" style={serif}>“{a.quote}”</p>}
+            {a.serve && (
+              <p className="text-white/60 text-[15px]">
+                {L("Beste serveerwijze: ", "Best serve: ")}
+                <Link to={a.serveLink} tabIndex={flipped ? 0 : -1} onClick={(e) => e.stopPropagation()} className="text-[#D4AF37] border-b border-[#D4AF37]/40">{a.serve}</Link>
+              </p>
+            )}
+            {a.instagram && (
+              <a href={a.instagram} target="_blank" rel="noopener noreferrer" tabIndex={flipped ? 0 : -1} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-2 text-[#D4AF37] text-[15px]">
+                <InstagramIcon size={18} /> {handle}
+              </a>
+            )}
+            <button type="button" tabIndex={flipped ? 0 : -1} className="text-white/50 text-xs uppercase tracking-[0.2em]">{L("Terug", "Back")} ↻</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function AmbassadorsPage() {
   const L = useL();
@@ -1359,8 +1401,8 @@ function AmbassadorsPage() {
   };
   return (
     <div>
-      <PageBanner imgs={["/images/ambassadeurs-team.jpg"]} pos="50% 45%" tall />
-      <div className="-mt-20 relative pb-24 px-6 md:px-14 max-w-6xl mx-auto">
+      <PageBanner imgs={["/images/ambassadeurs-team.jpg"]} pos="50% 50%" tall wholeOnMobile />
+      <div className="-mt-8 relative pb-24 px-6 md:px-14 max-w-6xl mx-auto">
         <Reveal>
           <p className="text-xs tracking-[0.3em] uppercase text-[#D4AF37] mb-4">{L("Ambassadeurs", "Ambassadors")}</p>
           <h1 className="font-serif text-4xl md:text-6xl mb-6" style={serif}>{L("De gezichten van Vivace.", "The faces of Vivace.")}</h1>
@@ -1368,19 +1410,8 @@ function AmbassadorsPage() {
         </Reveal>
 
         {AMBASSADORS.length > 0 && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-            {AMBASSADORS.map((a) => (
-              <div key={a.name} className="h-full bg-[#102338] border border-[#D4AF37]/25">
-                <img src={a.photo} alt={a.name} loading="lazy" decoding="async" className="w-full aspect-[4/5] object-cover" />
-                <div className="p-6">
-                  <p className="text-3xl text-[#D4AF37]" style={serif}>{a.name}</p>
-                  {a.city && <p className="text-white/50 text-[13px] mb-4">{a.city}</p>}
-                  {a.quote && <p className="italic text-xl text-white/85 mb-4" style={serif}>“{a.quote}”</p>}
-                  {a.serve && <p className="text-white/60 text-[15px] mb-3">{L("Favoriet: ", "Favourite: ")}{a.serve}</p>}
-                  {a.instagram && <a href={a.instagram} target="_blank" rel="noopener noreferrer" className="text-[#D4AF37] text-xs uppercase tracking-[0.2em]">Instagram</a>}
-                </div>
-              </div>
-            ))}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+            {AMBASSADORS.map((a) => <AmbassadorCard key={a.name} a={a} />)}
           </div>
         )}
 
