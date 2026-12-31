@@ -2486,6 +2486,34 @@ const BLOG_CATEGORIES = [
 
 const BLOG_POSTS = [
   {
+    "id": "ons-eerste-jaar-vivace",
+    "type": "nieuws",
+    "title": "Ons eerste jaar Vivace 🍋",
+    "date": "2026-12-31",
+    "image": "/images/vivace-eerste-jaar.jpg",
+    "cardImage": "/images/vivace-eerste-jaar-card.jpg",
+    "excerpt": "Wat begon als een idee na een reis naar Rome, staat nu in Poortugaal, Schiedam, Vlaardingen en Rotterdam.",
+    "body": [
+      "Wat begon als een idee na een reis naar Rome, staat nu in Poortugaal, Schiedam, Vlaardingen en Rotterdam.",
+      "2 batches, 4 verkooppunten en € 222 voor Stichting Ambulance Wens. Daar zijn we oprecht trots op.",
+      "Een speciaal woord van dank aan Stokerij Klopman, waar onze limoncello met vakmanschap wordt gemaakt.",
+      "Dank aan PLUS Rick Hoogendoorn, Wijnhandel Van Dijk, Colins Slijterij & Wijnwinkel en Nursia Wijnbar voor het vertrouwen. Aan LichtNL voor het schenken van Vivace als relatiegeschenk. En aan iedereen die heeft geproefd, gekocht, gedeeld of even heeft meegedacht: zonder jullie was dit er niet.",
+      "Op naar 2027. Proost! 🥂",
+      "Drink anders. Geniet anders.",
+      "Geniet met mate. Alleen voor 18+."
+    ],
+    "links": [
+      {
+        "label": "Bekijk onze verkooppunten",
+        "href": "/verkooppunten"
+      },
+      {
+        "label": "Lees over onze impact",
+        "href": "/onze-impact"
+      }
+    ]
+  },
+  {
     id: "vivace-kerstpakketten-lichtnl",
     type: "nieuws",
     title: "Een bijzondere samenwerking: Vivace in de kerstpakketten van LICHTNL",
